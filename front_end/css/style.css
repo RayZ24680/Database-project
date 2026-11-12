@@ -1,0 +1,2909 @@
+
+/* =========================================
+   REALM OF HEROES - GLOBAL DESIGN
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Lato:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --page-bg: #17110E;
+
+    /* TRANSPARENT PANELS */
+    --panel-bg: rgba(30, 21, 17, 0.58);
+    --card-bg: rgba(56, 39, 29, 0.48);
+
+    --bronze: #80552F;
+    --copper: #A8753F;
+    --gold: #F2C66D;
+
+    --text-main: #F0E6D8;
+    --text-muted: #BDAE9D;
+
+    --border-color: rgba(168, 117, 63, 0.70);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY AND BACKGROUND
+========================================= */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background-color: var(--page-bg);
+
+    background-image:
+        linear-gradient(
+            rgba(15, 10, 8, 0.12),
+            rgba(15, 10, 8, 0.25)
+        ),
+        url("../assets/backgrounds/roh-fantasy-background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    color: var(--text-main);
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #FFE2A0;
+}
+
+
+/* =========================================
+   MAIN WEBSITE LAYOUT
+========================================= */
+
+.website {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 270px;
+    grid-template-rows: 58px 1fr;
+
+    min-height: 100vh;
+    gap: 16px;
+    padding: 12px;
+}
+
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.top-bar {
+    grid-column: 1 / 4;
+    grid-row: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 8px 14px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.top-logo {
+    min-width: 100px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.top-logo a {
+    color: var(--gold);
+}
+
+.top-navigation {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 5px;
+}
+
+.top-navigation a {
+    color: var(--text-main);
+    padding: 10px 15px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.top-navigation a:hover {
+    background-color: var(--bronze);
+    color: white;
+}
+
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.search-bar {
+    display: flex;
+    gap: 5px;
+    min-width: 260px;
+}
+
+.search-bar input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px;
+
+    background-color: rgba(23, 17, 14, 0.65);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    color: var(--text-main);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-bar button {
+    padding: 9px 14px;
+
+    background-color: var(--bronze);
+    color: white;
+
+    border: 1px solid var(--copper);
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background-color: var(--copper);
+}
+
+
+/* =========================================
+   LEFT SIDEBAR
+========================================= */
+
+.sidebar {
+    grid-column: 1;
+    grid-row: 2;
+
+    position: sticky;
+    top: 12px;
+    align-self: start;
+
+    min-height: calc(100vh - 94px);
+    padding: 16px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.mini-logo,
+.sidebar-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar a {
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    color: var(--gold);
+}
+
+.sidebar h3 {
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+
+.sidebar hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 10px 0;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    min-width: 0;
+}
+
+
+/* =========================================
+   HOMEPAGE INTRODUCTION
+========================================= */
+
+.introduction {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 22px;
+
+    min-height: 245px;
+    padding: 22px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    margin-bottom: 18px;
+}
+
+.main-logo,
+.main-logo-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 195px;
+
+    background-color: var(--card-bg);
+    border: 2px solid var(--copper);
+    border-radius: 5px;
+
+    color: var(--gold);
+    font-size: 22px;
+    text-align: center;
+}
+
+.game-description {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.game-description h2 {
+    color: var(--gold);
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.game-description p {
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   LOWER HOMEPAGE SECTIONS
+========================================= */
+
+.homepage-sections {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.homepage-categories,
+.homepage-tools {
+    padding: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.homepage-categories h2,
+.homepage-tools h2 {
+    background-color: rgba(128, 85, 47, 0.85);
+    color: var(--text-main);
+
+    padding: 13px;
+    margin: 0 0 16px;
+
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   HOMEPAGE CATEGORY CARDS
+========================================= */
+
+.category-grid,
+.category-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 260px;
+    padding: 14px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+
+    color: var(--text-main);
+    text-align: center;
+
+    transition: 0.2s ease;
+}
+
+.category-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(73, 51, 34, 0.75);
+    transform: translateY(-3px);
+}
+
+.category-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    flex: 1;
+
+    min-height: 170px;
+}
+
+.category-card h3 {
+    margin-bottom: 8px;
+    color: var(--gold);
+}
+
+
+/* =========================================
+   WIKI TOOLS
+========================================= */
+
+.homepage-tools ul {
+    padding-left: 22px;
+    line-height: 2.3;
+}
+
+.homepage-tools a {
+    color: var(--gold);
+}
+
+.homepage-tools a:hover {
+    color: white;
+}
+
+
+/* =========================================
+   OTHER PAGE ELEMENTS
+========================================= */
+
+.header {
+    grid-column: 2 / 4;
+    text-align: center;
+    padding: 25px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.welcome-section,
+.categories,
+.info-panel {
+    padding: 20px;
+    margin-bottom: 20px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.welcome-section h2,
+.categories h2,
+.info-panel h2 {
+    background-color: rgba(128, 85, 47, 0.85);
+    color: var(--text-main);
+
+    padding: 12px;
+    margin-top: 0;
+
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   HERO CATEGORY PAGE
+========================================= */
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hero-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 240px;
+    padding: 14px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+
+    text-align: center;
+    color: var(--text-main);
+
+    transition: 0.2s ease;
+}
+
+.hero-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(73, 51, 34, 0.75);
+    transform: translateY(-3px);
+}
+
+.hero-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.hero-card h3 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   WEAPON CATEGORY PAGE
+========================================= */
+
+.weapon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.weapon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 240px;
+    padding: 14px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+
+    text-align: center;
+    color: var(--text-main);
+
+    transition: 0.2s ease;
+}
+
+.weapon-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(73, 51, 34, 0.75);
+    transform: translateY(-3px);
+}
+
+.weapon-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.weapon-card h3 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   ARMOR CATEGORY PAGE
+========================================= */
+
+.armor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.armor-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 240px;
+    padding: 14px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+
+    text-align: center;
+    color: var(--text-main);
+
+    transition: 0.2s ease;
+}
+
+.armor-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(73, 51, 34, 0.75);
+    transform: translateY(-3px);
+}
+
+.armor-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.armor-card h3 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+
+
+/* =========================================
+   ITEM CATEGORY PAGE
+========================================= */
+
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.item-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 240px;
+    padding: 14px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+
+    text-align: center;
+    color: var(--text-main);
+
+    transition: 0.2s ease;
+}
+
+.item-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(73, 51, 34, 0.75);
+    transform: translateY(-3px);
+}
+
+.item-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+}
+
+.item-card h3 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+@media (max-width: 700px) {
+    .item-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+
+/* =========================================
+   HERO DETAILS PAGE
+========================================= */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--gold);
+}
+
+.back-link:hover {
+    color: white;
+}
+
+
+/* HERO OVERVIEW */
+
+.hero-overview {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 22px;
+
+    padding: 22px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.hero-detail-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 300px;
+}
+
+.hero-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 280px;
+
+    background-color: var(--card-bg);
+    border: 2px solid var(--copper);
+    border-radius: 5px;
+
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.hero-information {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-information h1 {
+    color: var(--gold);
+    margin-top: 0;
+    font-size: 32px;
+}
+
+.hero-class {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.hero-information h2 {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.hero-information p {
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   HERO STATISTICS
+========================================= */
+
+.hero-statistics {
+    padding: 20px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.hero-statistics h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.hero-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.hero-stat {
+    padding: 18px;
+    text-align: center;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.hero-stat h3 {
+    color: var(--text-muted);
+    margin-top: 0;
+}
+
+.hero-stat p {
+    color: var(--gold);
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   HERO STRENGTHS AND WEAKNESSES
+========================================= */
+
+.hero-traits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.hero-strengths,
+.hero-weaknesses {
+    padding: 20px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.hero-strengths h2,
+.hero-weaknesses h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.hero-strengths ul,
+.hero-weaknesses ul {
+    line-height: 2;
+}
+
+
+/* =========================================
+   WIELDABLE WEAPONS
+========================================= */
+
+.hero-weapons {
+    padding: 20px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.hero-weapons h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.hero-weapon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .website {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .top-bar {
+        grid-column: 1 / 3;
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .top-navigation {
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        grid-column: 2;
+    }
+
+    .introduction {
+        grid-template-columns: 1fr;
+    }
+
+    .homepage-sections {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .hero-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .website {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        min-height: auto;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .top-navigation {
+        flex-wrap: wrap;
+    }
+
+    .search-bar {
+        min-width: 0;
+    }
+
+    .category-grid,
+    .category-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-grid,
+    .weapon-grid,
+    .armor-grid,
+    .artifact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-traits {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-weapon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ========================================
+   WEAPON DETAIL PAGE
+======================================== */
+
+.weapon-detail-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr);
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.weapon-detail-information h2,
+.weapon-detail-information h3,
+.similar-weapons h2,
+.weapon-related-categories h2 {
+    color: var(--gold);
+}
+
+.weapon-detail-information h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.weapon-detail-information h3 {
+    margin-bottom: 6px;
+}
+
+.weapon-detail-description,
+.weapon-detail-obtainment,
+.weapon-detail-statistics {
+    margin-bottom: 16px;
+}
+
+.weapon-detail-information p {
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.weapon-detail-statistics ul {
+    padding-left: 25px;
+    color: var(--text-main);
+}
+
+.weapon-detail-statistics li {
+    margin-bottom: 6px;
+}
+
+.weapon-detail-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    padding: 12px;
+    background: var(--card-bg);
+    border: 2px solid var(--bronze);
+    border-radius: 6px;
+}
+
+.weapon-detail-image img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+
+/* LOWER WEAPON CONTENT */
+
+.weapon-detail-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(250px, 1fr);
+    gap: 16px;
+}
+
+.weapon-related-categories,
+.similar-weapons {
+    padding: 16px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.weapon-related-categories h2,
+.similar-weapons h2 {
+    margin-top: 0;
+}
+
+.weapon-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.weapon-related-card {
+    display: block;
+    padding: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-main);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.weapon-related-card:hover {
+    background: rgba(73, 51, 34, 0.75);
+}
+
+.weapon-related-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 110px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.weapon-related-card h3 {
+    margin-bottom: 4px;
+}
+
+.similar-weapons ul {
+    padding-left: 22px;
+}
+
+.similar-weapons li {
+    margin-bottom: 8px;
+}
+
+.similar-weapons a {
+    color: var(--text-main);
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .weapon-detail-overview,
+    .weapon-detail-lower {
+        grid-template-columns: 1fr;
+    }
+
+    .weapon-detail-image {
+        min-height: 220px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .weapon-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ========================================
+   ITEM DETAIL PAGE
+======================================== */
+
+.item-detail-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr);
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.item-detail-information h2,
+.item-detail-information h3,
+.similar-items h2,
+.item-related-categories h2 {
+    color: var(--gold);
+}
+
+.item-detail-information h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.item-detail-information h3 {
+    margin-bottom: 6px;
+}
+
+.item-detail-description,
+.item-detail-obtainment,
+.item-detail-attributes {
+    margin-bottom: 16px;
+}
+
+.item-detail-information p {
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.item-detail-attributes ul {
+    padding-left: 25px;
+    color: var(--text-main);
+}
+
+.item-detail-attributes li {
+    margin-bottom: 6px;
+}
+
+.item-detail-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    padding: 12px;
+    background: var(--card-bg);
+    border: 2px solid var(--bronze);
+    border-radius: 6px;
+}
+
+.item-detail-image img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+
+/* LOWER ITEM CONTENT */
+
+.item-detail-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(250px, 1fr);
+    gap: 16px;
+}
+
+.item-related-categories,
+.similar-items {
+    padding: 16px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.item-related-categories h2,
+.similar-items h2 {
+    margin-top: 0;
+}
+
+.item-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.item-related-card {
+    display: block;
+    padding: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-main);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.item-related-card:hover {
+    background: rgba(73, 51, 34, 0.75);
+}
+
+.item-related-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 110px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.item-related-card h3 {
+    margin-bottom: 4px;
+}
+
+.similar-items ul {
+    padding-left: 22px;
+}
+
+.similar-items li {
+    margin-bottom: 8px;
+}
+
+.similar-items a {
+    color: var(--text-main);
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .item-detail-overview,
+    .item-detail-lower {
+        grid-template-columns: 1fr;
+    }
+
+    .item-detail-image {
+        min-height: 220px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .item-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ========================================
+   ARMOR DETAIL PAGE
+======================================== */
+
+.armor-detail-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr);
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.armor-detail-information h2,
+.armor-detail-information h3,
+.similar-armor h2,
+.armor-related-categories h2 {
+    color: var(--gold);
+}
+
+.armor-detail-information h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.armor-detail-information h3 {
+    margin-bottom: 6px;
+}
+
+.armor-detail-description,
+.armor-detail-obtainment,
+.armor-detail-attributes {
+    margin-bottom: 16px;
+}
+
+.armor-detail-information p {
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.armor-detail-attributes ul {
+    padding-left: 25px;
+    color: var(--text-main);
+}
+
+.armor-detail-attributes li {
+    margin-bottom: 6px;
+}
+
+
+/* ARMOR IMAGE */
+
+.armor-detail-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 280px;
+    padding: 12px;
+    background: var(--card-bg);
+    border: 2px solid var(--bronze);
+    border-radius: 6px;
+}
+
+.armor-detail-image img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+
+/* LOWER ARMOR CONTENT */
+
+.armor-detail-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(250px, 1fr);
+    gap: 16px;
+}
+
+.armor-related-categories,
+.similar-armor {
+    padding: 16px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.armor-related-categories h2,
+.similar-armor h2 {
+    margin-top: 0;
+}
+
+.armor-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.armor-related-card {
+    display: block;
+    padding: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-main);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.armor-related-card:hover {
+    background: rgba(73, 51, 34, 0.75);
+}
+
+.armor-related-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 110px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.armor-related-card h3 {
+    margin-bottom: 4px;
+}
+
+.similar-armor ul {
+    padding-left: 22px;
+}
+
+.similar-armor li {
+    margin-bottom: 8px;
+}
+
+.similar-armor a {
+    color: var(--text-main);
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .armor-detail-overview,
+    .armor-detail-lower {
+        grid-template-columns: 1fr;
+    }
+
+    .armor-detail-image {
+        min-height: 220px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .armor-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+.item-detail-statistics {
+    margin-bottom: 16px;
+}
+
+.item-detail-statistics ul {
+    padding-left: 25px;
+    color: var(--text-main);
+}
+
+.item-detail-statistics li {
+    margin-bottom: 6px;
+}
+
+/* ========================================
+   ABOUT PAGE
+======================================== */
+
+.about-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(250px, 0.9fr);
+    gap: 24px;
+
+    padding: 24px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.about-description {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-description h1 {
+    color: var(--gold);
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.about-description p {
+    color: var(--text-main);
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.about-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 350px;
+    padding: 15px;
+
+    background-color: var(--card-bg);
+    border: 2px solid var(--bronze);
+    border-radius: 6px;
+}
+
+.about-logo-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+
+    color: var(--gold);
+    font-size: 22px;
+    text-align: center;
+}
+
+
+/* ABOUT PAGE WIKI NAVIGATION */
+
+.about-wiki-navigation {
+    padding: 20px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.about-wiki-navigation h2 {
+    background-color: rgba(128, 85, 47, 0.85);
+    color: var(--text-main);
+
+    padding: 12px;
+    margin-top: 0;
+
+    border-radius: 4px;
+}
+
+.about-wiki-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.about-wiki-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 12px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+
+    color: var(--text-main);
+    text-align: center;
+
+    transition: 0.2s ease;
+}
+
+.about-wiki-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(73, 51, 34, 0.75);
+    transform: translateY(-3px);
+}
+
+.about-wiki-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 150px;
+
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.about-wiki-card h3 {
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+
+    .about-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .about-logo {
+        min-height: 250px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .about-wiki-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ========================================
+   BEGINNERS GUIDE PAGE
+======================================== */
+
+.guide-introduction,
+.guide-content {
+    padding: 20px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.guide-introduction h1 {
+    color: var(--gold);
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.guide-introduction p {
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.guide-section {
+    padding: 20px;
+    margin-bottom: 16px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.guide-section:last-child {
+    margin-bottom: 0;
+}
+
+.guide-section h2 {
+    color: var(--gold);
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.guide-section p {
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.guide-section ul {
+    color: var(--text-main);
+    line-height: 2;
+}
+
+.guide-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 9px 14px;
+
+    color: var(--gold);
+    background-color: rgba(128, 85, 47, 0.35);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.guide-link:hover {
+    color: white;
+    background-color: var(--bronze);
+}
+
+.guide-ending {
+    border-color: var(--copper);
+}
+
+/* ========================================
+   CONTACT PAGE
+======================================== */
+
+.contact-overview,
+.contact-information {
+    padding: 22px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.contact-overview h1,
+.contact-information h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.contact-overview p {
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.contact-detail {
+    padding: 15px;
+    margin-bottom: 12px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.contact-detail:last-child {
+    margin-bottom: 0;
+}
+
+.contact-detail h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.contact-detail p {
+    color: var(--text-main);
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   CHARACTER BUILDER PAGE
+======================================== */
+
+.builder-introduction,
+.comparison-introduction {
+    padding: 22px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.builder-introduction h1,
+.comparison-introduction h1 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.builder-introduction p,
+.comparison-introduction p {
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+
+/* BUILDER MAIN LAYOUT */
+
+.character-builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.9fr);
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* BUILDER SELECTIONS */
+
+.builder-selections,
+.builder-statistics {
+    padding: 20px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.builder-section {
+    padding: 16px;
+    margin-bottom: 16px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.builder-section h2,
+.builder-statistics h2 {
+    color: var(--gold);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.builder-section label {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.builder-section select {
+    width: 100%;
+    padding: 11px;
+
+    color: var(--text-main);
+    background-color: var(--page-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    font-size: 14px;
+}
+
+.builder-section select:focus {
+    outline: 1px solid var(--gold);
+}
+
+.builder-section select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* SELECTED CHARACTER / EQUIPMENT INFORMATION */
+
+.selected-equipment {
+    padding: 12px;
+    margin-top: 12px;
+
+    background-color: rgba(15, 10, 8, 0.35);
+    border: 1px solid rgba(168, 117, 63, 0.35);
+    border-radius: 4px;
+}
+
+.selected-equipment p {
+    color: var(--text-main);
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.selected-equipment strong {
+    color: var(--gold);
+}
+
+
+/* BUILDER STATISTICS */
+
+.statistics-description {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.stat-group {
+    padding: 15px;
+    margin-bottom: 16px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.stat-group h3 {
+    color: var(--gold);
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 2px;
+
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(168, 117, 63, 0.25);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-row strong {
+    color: var(--gold);
+}
+
+.final-stat-group {
+    border-color: var(--gold);
+}
+
+.final-stat-group .stat-row strong {
+    font-size: 16px;
+}
+
+.durability-note {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* BUILDER CLEAR BUTTON */
+
+.clear-builder-button,
+.clear-comparison-button {
+    padding: 11px 18px;
+
+    color: var(--text-main);
+    background-color: var(--bronze);
+
+    border: 1px solid var(--copper);
+    border-radius: 4px;
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: background-color 0.2s ease;
+}
+
+.clear-builder-button:hover,
+.clear-comparison-button:hover {
+    background-color: var(--copper);
+}
+
+
+/* ========================================
+   CHARACTER COMPARISON PAGE
+======================================== */
+
+.character-comparison,
+.comparison-statistics,
+.comparison-summary {
+    padding: 20px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.character-comparison h2,
+.comparison-statistics h2,
+.comparison-summary h2 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+
+/* CHARACTER SELECTORS */
+
+.comparison-selectors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+.comparison-character-select {
+    padding: 18px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.comparison-character-select h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.comparison-character-select label {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.comparison-character-select select {
+    width: 100%;
+    padding: 11px;
+
+    color: var(--text-main);
+    background-color: var(--page-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.comparison-character-select select:focus {
+    outline: 1px solid var(--gold);
+}
+
+
+/* CHARACTER INFORMATION */
+
+.comparison-character-information {
+    min-height: 65px;
+    padding: 12px;
+    margin-top: 12px;
+
+    background-color: rgba(15, 10, 8, 0.35);
+    border: 1px solid rgba(168, 117, 63, 0.35);
+    border-radius: 4px;
+}
+
+.comparison-character-information h3 {
+    color: var(--gold);
+    margin: 0 0 8px;
+}
+
+.comparison-character-information p {
+    color: var(--text-main);
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+
+/* VS DIVIDER */
+
+.comparison-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.comparison-divider span {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* COMPARISON TABLE */
+
+.comparison-statistics > p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.comparison-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    background-color: var(--card-bg);
+    color: var(--text-main);
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 14px 16px;
+    text-align: center;
+
+    border: 1px solid rgba(168, 117, 63, 0.35);
+}
+
+.comparison-table thead th {
+    color: var(--gold);
+    background-color: rgba(128, 85, 47, 0.3);
+}
+
+.comparison-table tbody th {
+    color: var(--gold);
+    text-align: left;
+    background-color: rgba(128, 85, 47, 0.15);
+}
+
+.comparison-table td {
+    font-size: 14px;
+}
+
+
+/* COMPARISON SUMMARY */
+
+.comparison-summary {
+    line-height: 1.6;
+}
+
+.comparison-summary p {
+    color: var(--text-main);
+}
+
+.summary-character {
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.summary-character:last-child {
+    margin-bottom: 0;
+}
+
+.summary-character h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+
+    .character-builder {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .comparison-selectors {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-divider {
+        padding: 5px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .builder-selections,
+    .builder-statistics,
+    .character-comparison,
+    .comparison-statistics,
+    .comparison-summary {
+        padding: 14px;
+    }
+
+}
+
+/* ========================================
+   UTILITIES PAGE
+======================================== */
+
+.utilities-introduction {
+    padding: 22px;
+    margin-bottom: 20px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.utilities-introduction h1 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.utilities-introduction p {
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.utilities-section {
+    padding: 20px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.utilities-section h2 {
+    color: var(--gold);
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.utilities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.utility-card {
+    display: flex;
+    flex-direction: column;
+
+    text-decoration: none;
+    color: var(--text-main);
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.utility-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(128, 85, 47, 0.25);
+}
+
+.utility-card-image {
+    min-height: 145px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(15, 10, 8, 0.4);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.utility-card-image span {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px;
+}
+
+.utility-card-content {
+    padding: 18px;
+}
+
+.utility-card-content h3 {
+    color: var(--gold);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.utility-card-content p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+
+/* UTILITIES RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .utilities-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ========================================
+   ARTIFACT COMPARISON PAGE
+======================================== */
+
+.artifact-comparison-introduction {
+    padding: 22px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.artifact-comparison-introduction h1 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.artifact-comparison-introduction p {
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+
+/* ARTIFACT SELECTION */
+
+.artifact-comparison-selection,
+.artifact-comparison-statistics,
+.artifact-comparison-summary {
+    padding: 20px;
+    margin-bottom: 18px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.artifact-comparison-selection h2,
+.artifact-comparison-statistics h2,
+.artifact-comparison-summary h2 {
+    color: var(--gold);
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.artifact-comparison-selectors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+}
+
+.artifact-select-card {
+    padding: 18px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.artifact-select-card h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.artifact-select-card label {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.artifact-select-card select {
+    width: 100%;
+    padding: 11px;
+
+    color: var(--text-main);
+    background-color: var(--page-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    font-size: 14px;
+}
+
+.artifact-select-card select:focus {
+    outline: 1px solid var(--gold);
+}
+
+
+/* SELECTED ARTIFACT INFORMATION */
+
+.artifact-selected-information {
+    min-height: 65px;
+    padding: 12px;
+    margin-top: 12px;
+
+    background-color: rgba(15, 10, 8, 0.35);
+    border: 1px solid rgba(168, 117, 63, 0.35);
+    border-radius: 4px;
+}
+
+.artifact-selected-information p {
+    color: var(--text-main);
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.artifact-selected-information strong {
+    color: var(--gold);
+}
+
+
+/* VS DIVIDER */
+
+.artifact-comparison-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.artifact-comparison-divider span {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* COMPARISON TABLE */
+
+.artifact-comparison-statistics > p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.artifact-comparison-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.artifact-comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    background-color: var(--card-bg);
+    color: var(--text-main);
+}
+
+.artifact-comparison-table th,
+.artifact-comparison-table td {
+    padding: 14px 16px;
+    text-align: center;
+
+    border: 1px solid rgba(168, 117, 63, 0.35);
+}
+
+.artifact-comparison-table thead th {
+    color: var(--gold);
+    background-color: rgba(128, 85, 47, 0.3);
+}
+
+.artifact-comparison-table tbody th {
+    color: var(--gold);
+    text-align: left;
+    background-color: rgba(128, 85, 47, 0.15);
+}
+
+.artifact-comparison-table td {
+    font-size: 14px;
+}
+
+
+/* HIGHER STAT HIGHLIGHT */
+
+.artifact-comparison-table td.higher-artifact-stat {
+    color: var(--gold);
+    font-weight: bold;
+    background-color: rgba(128, 85, 47, 0.25);
+}
+
+.artifact-comparison-legend {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+
+/* COMPARISON SUMMARY */
+
+.artifact-summary-card {
+    padding: 14px;
+    margin-bottom: 12px;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.artifact-summary-card:last-child {
+    margin-bottom: 0;
+}
+
+.artifact-summary-card h3 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.artifact-summary-card p,
+.artifact-comparison-summary > p {
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+
+/* CLEAR BUTTON */
+
+.clear-artifact-comparison-button {
+    padding: 11px 18px;
+
+    color: var(--text-main);
+    background-color: var(--bronze);
+
+    border: 1px solid var(--copper);
+    border-radius: 4px;
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: background-color 0.2s ease;
+}
+
+.clear-artifact-comparison-button:hover {
+    background-color: var(--copper);
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    .artifact-comparison-selectors {
+        grid-template-columns: 1fr;
+    }
+
+    .artifact-comparison-divider {
+        padding: 5px;
+    }
+
+    .artifact-comparison-table th,
+    .artifact-comparison-table td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .artifact-comparison-selection,
+    .artifact-comparison-statistics,
+    .artifact-comparison-summary {
+        padding: 14px;
+    }
+
+}
+
+/* ========================================
+   SHOP PAGE
+======================================== */
+
+.shop-page {
+    width: 100%;
+}
+
+.shop-page > h1 {
+    color: var(--gold);
+    margin-top: 0;
+}
+
+.shop-description {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+
+/* SHOP TOOLBAR */
+
+.shop-toolbar {
+    padding: 12px;
+    margin-bottom: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+
+/* CATEGORY TABS */
+
+.shop-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.shop-category-button {
+    padding: 10px 20px;
+
+    color: var(--text-main);
+    background-color: var(--card-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    cursor: pointer;
+    font-weight: bold;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.shop-category-button:hover {
+    background-color: var(--bronze);
+}
+
+.shop-category-button.active {
+    color: var(--page-bg);
+    background-color: var(--gold);
+    border-color: var(--gold);
+}
+
+
+/* SORT AND CLASS FILTERS */
+
+.shop-filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.shop-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.shop-filter-group label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.shop-filter-group select {
+    min-width: 130px;
+    padding: 9px 12px;
+
+    color: var(--text-main);
+    background-color: var(--page-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+
+/* SHOP ITEM GRID */
+
+.shop-item-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+/* SHOP ITEM CARD */
+
+.shop-item-card {
+    min-width: 0;
+    padding: 10px;
+
+    background-color: var(--panel-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 5px;
+
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.shop-item-card:hover {
+    border-color: var(--gold);
+    background-color: rgba(56, 39, 29, 0.7);
+}
+
+
+/* ITEM NAME AND PRICE */
+
+.shop-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.shop-item-header h3 {
+    color: var(--gold);
+    font-size: 15px;
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.shop-item-price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+
+/* ITEM INFORMATION */
+
+.shop-item-information {
+    display: grid;
+    grid-template-columns: minmax(65px, 0.8fr) minmax(0, 1.2fr);
+    gap: 10px;
+    align-items: start;
+}
+
+
+/* ITEM IMAGE */
+
+.shop-item-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background-color: rgba(15, 10, 8, 0.65);
+    border: 1px solid var(--border-color);
+}
+
+.shop-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.shop-item-image span {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* ITEM STATISTICS */
+
+.shop-item-statistics {
+    min-width: 0;
+}
+
+.shop-item-statistics p {
+    color: var(--gold);
+    font-size: 12px;
+    line-height: 1.35;
+
+    margin: 2px 0;
+
+    overflow-wrap: anywhere;
+}
+
+.shop-item-statistics strong {
+    font-weight: normal;
+}
+
+
+/* EMPTY SEARCH RESULTS */
+
+.shop-no-results {
+    padding: 25px;
+    margin-top: 15px;
+
+    color: var(--text-muted);
+    text-align: center;
+
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+
+/* ========================================
+   SHOP RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .shop-item-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .shop-item-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-filter-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shop-filter-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .shop-filter-group select {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .shop-item-information {
+        grid-template-columns: 75px minmax(0, 1fr);
+    }
+
+    .shop-item-header h3 {
+        font-size: 13px;
+    }
+
+}
+
+
+/* ========================================
+   REALM OF HEROES LOGO SIZING
+======================================== */
+
+
+/* TOP NAVIGATION ICON */
+
+.top-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 125px;
+    height: 100%;
+}
+
+.top-logo a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.top-logo img {
+    display: block;
+
+    width: 65px;
+    height: 55px;
+
+    object-fit: contain;
+}
+
+
+/* SIDEBAR SIMPLIFIED LOGO */
+
+.mini-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 115px;
+
+    padding: 12px 8px;
+}
+
+.mini-logo img {
+    display: block;
+
+    width: 145px;
+    max-width: 100%;
+    height: 85px;
+
+    object-fit: contain;
+}
+
+
+/* HOMEPAGE MAIN LOGO */
+
+.main-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+
+    padding: 15px;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.main-logo img {
+    display: block;
+
+    width: 100%;
+    max-width: 390px;
+    height: 220px;
+
+    object-fit: contain;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+
+/* MOBILE SIZING */
+
+@media (max-width: 700px) {
+
+    .top-logo {
+        width: 75px;
+    }
+
+    .top-logo img {
+        width: 50px;
+        height: 45px;
+    }
+
+    .mini-logo {
+        min-height: 90px;
+    }
+
+    .main-logo {
+        min-height: 170px;
+    }
+
+    .main-logo img {
+        height: 170px;
+    }
+
+}
+
+/* ========================================
+   REALM OF HEROES TYPOGRAPHY
+======================================== */
+
+/* DEFAULT WEBSITE FONT */
+
+body {
+    font-family: 'Lato', sans-serif;
+}
+
+/* HEADINGS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+}
+
+/* NAVIGATION */
+
+.top-navigation,
+.sidebar {
+    font-family: 'Lato', sans-serif;
+}
+
+/* BUTTONS AND INPUTS */
+
+button,
+input,
+select,
+textarea {
+    font-family: 'Lato', sans-serif;
+}
