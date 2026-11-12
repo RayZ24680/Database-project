@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Realm of Heroes",
-    "purpose": "Fictional sample data for CS 442 Phase 5",
+    "purpose": "Sample data for CS 442 Phase 5",
     "source": "EER to relational schema.pdf, pages 1-2; supplied group messages",
     "status": "Proposed values and field-name mapping; not an existing MySQL export",
     "artifact_type_interpretation": "Sword, Bow, Staff, Dagger and Hammer are weapon subtypes; Armor and Item are categories. Confirm with Ray.",
