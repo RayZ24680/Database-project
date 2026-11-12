@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hero Details | Realm of Heroes</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="website">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-bar">
+
+       <div class="top-logo">
+            <a href="index.html">
+        <img src="assets/logos/roh-icon.png" alt="Realm of Heroes">
+        </div>
+
+
+        <nav class="top-navigation">
+            <a href="heroes.html">Heroes</a>
+            <a href="weapons.html">Weapons</a>
+            <a href="armor.html">Armor</a>
+            <a href="items.html">Items</a>
+            <a href="utilities.html">Utilities</a>
+        </nav>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search Realm of Heroes...">
+            <button type="button">Search</button>
+        </div>
+
+    </header>
+
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="mini-logo">
+            <a href="index.html">
+        <img src="assets/logos/roh-simplified-logo.png" alt="Realm of Heroes">
+    </a>
+        </div>
+
+        <nav>
+
+            <a href="index.html">Main Page</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="#">Discord</a>
+            <a href="beginners-guide.html">Beginners Guide</a>
+
+            <hr>
+
+            <h3>Wiki</h3>
+
+            <a href="heroes.html">Heroes</a>
+            <a href="weapons.html">Weapons</a>
+            <a href="armor.html">Armor</a>
+            <a href="items.html">Items</a>
+
+            <hr>
+
+            <h3>Tools</h3>
+
+            <a href="character-builder.html">Build Character</a>
+            <a href="character-comparison.html">Character Comparison</a>
+            <a href="artifact-comparison.html">Artifact Comparison Table</a>
+            <a href="shop.html">Shop</a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- BACK TO HEROES -->
+        <a href="heroes.html" class="back-link">
+            ← Back to All Heroes
+        </a>
+
+
+        <!-- HERO OVERVIEW -->
+        <section class="hero-overview">
+
+            <div class="hero-detail-image">
+
+                <!-- TEMPORARY HERO IMAGE -->
+                <div class="hero-image-placeholder">
+                    HERO IMAGE
+                </div>
+
+            </div>
+
+            <div class="hero-information">
+
+                <!-- TEMPORARY HERO NAME -->
+                <h1>Example Hero</h1>
+
+                <!-- HERO CLASS -->
+                <p class="hero-class">
+                    Class: Example Class
+                </p>
+
+                <!-- HERO DESCRIPTION -->
+                <h2>Description</h2>
+
+                <p>
+                    This is placeholder text for the hero description.
+                    It will eventually contain information about the
+                    character, their background, and their role in
+                    Realm of Heroes.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- HERO STATISTICS -->
+        <section class="hero-statistics">
+
+            <h2>Hero Statistics</h2>
+
+            <div class="hero-stat-grid">
+
+                <div class="hero-stat">
+                    <h3>HP</h3>
+                    <p>100</p>
+                </div>
+
+                <div class="hero-stat">
+                    <h3>Mana</h3>
+                    <p>100</p>
+                </div>
+
+                <div class="hero-stat">
+                    <h3>Strength</h3>
+                    <p>50</p>
+                </div>
+
+                <div class="hero-stat">
+                    <h3>Defense</h3>
+                    <p>40</p>
+                </div>
+
+                <div class="hero-stat">
+                    <h3>Attack Speed</h3>
+                    <p>60</p>
+                </div>
+
+                <div class="hero-stat">
+                    <h3>Agility</h3>
+                    <p>70</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STRENGTHS AND WEAKNESSES -->
+        <section class="hero-traits">
+
+            <div class="hero-strengths">
+
+                <h2>Strengths</h2>
+
+                <ul>
+                    <li>Example strength</li>
+                    <li>Example strength</li>
+                    <li>Example strength</li>
+                </ul>
+
+            </div>
+
+
+            <div class="hero-weaknesses">
+
+                <h2>Weaknesses</h2>
+
+                <ul>
+                    <li>Example weakness</li>
+                    <li>Example weakness</li>
+                    <li>Example weakness</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- WIELDABLE WEAPONS -->
+        <section class="hero-weapons">
+
+            <h2>Wieldable Weapons</h2>
+
+            <!--
+                DATABASE PLACEHOLDER:
+
+                The backend will retrieve the weapons this hero
+                can wield and generate a card for each weapon.
+            -->
+
+            <div id="hero-weapons-list" class="hero-weapon-grid">
+
+                <!-- PHP-GENERATED WEAPON CARDS WILL APPEAR HERE -->
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
