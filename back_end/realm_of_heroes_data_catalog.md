@@ -1,6 +1,6 @@
 # Realm of Heroes sample data
 
-Sample data for Phase 5. All names, values, and game rules below are fictional proposed demo content.
+Sample data for Phase 5. 
 
 Includes 5 characters in distinct classes, 10 weapons, 5 armors, 5 items, 11 distinct moves, and 15 character-to-move assignments. Each character has Guard plus two class-specific moves. Five armors meet the assignment minimum of at least five records per table.
 
