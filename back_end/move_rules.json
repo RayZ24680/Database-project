@@ -1,0 +1,92 @@
+[
+  {
+    "move_id": 1,
+    "class_restriction": "All",
+    "target": "self",
+    "description": "Gain 10 defense for the next enemy action."
+  },
+  {
+    "move_id": 2,
+    "class_restriction": "Swordsman",
+    "target": "enemy",
+    "description": "Deal 24 raw damage to one enemy."
+  },
+  {
+    "move_id": 3,
+    "class_restriction": "Swordsman",
+    "target": "enemy",
+    "description": "Deal 12 raw damage and reduce defense by 8 for one turn."
+  },
+  {
+    "move_id": 4,
+    "class_restriction": "Archer",
+    "target": "enemy",
+    "description": "Deal 26 raw damage; despite its name, normal defense still applies."
+  },
+  {
+    "move_id": 5,
+    "class_restriction": "Archer",
+    "target": "enemy",
+    "description": "Deal 10 raw damage and reduce speed by 6 for one turn."
+  },
+  {
+    "move_id": 6,
+    "class_restriction": "Mage",
+    "target": "enemy",
+    "description": "Deal 30 raw damage to one enemy."
+  },
+  {
+    "move_id": 7,
+    "class_restriction": "Mage",
+    "target": "enemy",
+    "description": "Deal 12 raw damage and reduce speed by 8 for one turn."
+  },
+  {
+    "move_id": 8,
+    "class_restriction": "Assassin",
+    "target": "enemy",
+    "description": "Deal 28 raw damage to one enemy."
+  },
+  {
+    "move_id": 9,
+    "class_restriction": "Assassin",
+    "target": "self",
+    "description": "Gain 6 strength and 8 speed for one turn."
+  },
+  {
+    "move_id": 10,
+    "class_restriction": "Tank",
+    "target": "enemy",
+    "description": "Deal 20 raw damage and reduce speed by 4 for one turn."
+  },
+  {
+    "move_id": 11,
+    "class_restriction": "Tank",
+    "target": "self",
+    "description": "Gain 18 defense and lose 3 speed for one turn."
+  },
+  {
+    "move_id": 12,
+    "class_restriction": "Spearman",
+    "target": "enemy",
+    "description": "Deal 25 raw damage at spear reach."
+  },
+  {
+    "move_id": 13,
+    "class_restriction": "Spearman",
+    "target": "enemy",
+    "description": "Deal 10 raw damage and reduce speed by 7 for one turn."
+  },
+  {
+    "move_id": 14,
+    "class_restriction": "Healer",
+    "target": "self_or_ally",
+    "description": "Restore up to 28 health, capped at maximum health."
+  },
+  {
+    "move_id": 15,
+    "class_restriction": "Healer",
+    "target": "self_or_ally",
+    "description": "Grant 12 defense for one turn."
+  }
+]

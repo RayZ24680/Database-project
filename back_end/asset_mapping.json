@@ -1,0 +1,511 @@
+[
+  {
+    "entity": "characters",
+    "id": 1,
+    "name": "Aldric Dawnblade",
+    "image": "img/aldric_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 2,
+    "name": "Lyra Windshot",
+    "image": "img/lyra_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 3,
+    "name": "Mira Emberveil",
+    "image": "img/mira_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 4,
+    "name": "Kael Nightstep",
+    "image": "img/kael_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 5,
+    "name": "Borin Stoneguard",
+    "image": "img/borin_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 6,
+    "name": "Serena Brightsteel",
+    "image": "img/serena_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 7,
+    "name": "Rowan Hawkeye",
+    "image": "img/rowan_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 8,
+    "name": "Orin Frostwhisper",
+    "image": "img/orin_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 9,
+    "name": "Vex Duskrunner",
+    "image": "img/vex_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 10,
+    "name": "Hilda Ironroot",
+    "image": "img/hilda_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 11,
+    "name": "Darius Longreach",
+    "image": "img/darius_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 12,
+    "name": "Nessa Stormlance",
+    "image": "img/nessa_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 13,
+    "name": "Elara Dawnmend",
+    "image": "img/elara_01_standing.png"
+  },
+  {
+    "entity": "characters",
+    "id": 14,
+    "name": "Tomas Lightwell",
+    "image": "img/tomas_01_standing.png"
+  },
+  {
+    "entity": "weapons",
+    "id": 1,
+    "name": "Iron Longsword",
+    "image": "img/artifact_001_iron_longsword.png",
+    "weapon_type": "Sword"
+  },
+  {
+    "entity": "weapons",
+    "id": 2,
+    "name": "Dawnsteel Blade",
+    "image": "img/artifact_002_dawnsteel_blade.png",
+    "weapon_type": "Sword"
+  },
+  {
+    "entity": "weapons",
+    "id": 3,
+    "name": "Ashwood Bow",
+    "image": "img/artifact_003_ashwood_bow.png",
+    "weapon_type": "Bow"
+  },
+  {
+    "entity": "weapons",
+    "id": 4,
+    "name": "Gale Longbow",
+    "image": "img/artifact_004_gale_longbow.png",
+    "weapon_type": "Bow"
+  },
+  {
+    "entity": "weapons",
+    "id": 5,
+    "name": "Apprentice Staff",
+    "image": "img/artifact_005_apprentice_staff.png",
+    "weapon_type": "Staff"
+  },
+  {
+    "entity": "weapons",
+    "id": 6,
+    "name": "Embercore Staff",
+    "image": "img/artifact_006_embercore_staff.png",
+    "weapon_type": "Staff"
+  },
+  {
+    "entity": "weapons",
+    "id": 7,
+    "name": "Steel Daggers",
+    "image": "img/artifact_007_steel_daggers.png",
+    "weapon_type": "Dagger"
+  },
+  {
+    "entity": "weapons",
+    "id": 8,
+    "name": "Nightfang Daggers",
+    "image": "img/artifact_008_nightfang_daggers.png",
+    "weapon_type": "Dagger"
+  },
+  {
+    "entity": "weapons",
+    "id": 9,
+    "name": "Oak Warhammer",
+    "image": "img/artifact_009_oak_warhammer.png",
+    "weapon_type": "Hammer"
+  },
+  {
+    "entity": "weapons",
+    "id": 10,
+    "name": "Granite Maul",
+    "image": "img/artifact_010_granite_maul.png",
+    "weapon_type": "Hammer"
+  },
+  {
+    "entity": "weapons",
+    "id": 21,
+    "name": "Recruit Saber",
+    "image": "img/artifact_021_recruit_saber.png",
+    "weapon_type": "Sword"
+  },
+  {
+    "entity": "weapons",
+    "id": 22,
+    "name": "Silver Bastion",
+    "image": "img/artifact_022_silver_bastion.png",
+    "weapon_type": "Sword"
+  },
+  {
+    "entity": "weapons",
+    "id": 23,
+    "name": "Royal Greatblade",
+    "image": "img/artifact_023_royal_greatblade.png",
+    "weapon_type": "Sword"
+  },
+  {
+    "entity": "weapons",
+    "id": 24,
+    "name": "Willow Shortbow",
+    "image": "img/artifact_024_willow_shortbow.png",
+    "weapon_type": "Bow"
+  },
+  {
+    "entity": "weapons",
+    "id": 25,
+    "name": "Hunters Recurve",
+    "image": "img/artifact_025_hunters_recurve.png",
+    "weapon_type": "Bow"
+  },
+  {
+    "entity": "weapons",
+    "id": 26,
+    "name": "Stormstring Bow",
+    "image": "img/artifact_026_stormstring_bow.png",
+    "weapon_type": "Bow"
+  },
+  {
+    "entity": "weapons",
+    "id": 27,
+    "name": "Willow Sparkstaff",
+    "image": "img/artifact_027_willow_sparkstaff.png",
+    "weapon_type": "Staff"
+  },
+  {
+    "entity": "weapons",
+    "id": 28,
+    "name": "Frostglass Staff",
+    "image": "img/artifact_028_frostglass_staff.png",
+    "weapon_type": "Staff"
+  },
+  {
+    "entity": "weapons",
+    "id": 29,
+    "name": "Archmage Scepter",
+    "image": "img/artifact_029_archmage_scepter.png",
+    "weapon_type": "Staff"
+  },
+  {
+    "entity": "weapons",
+    "id": 30,
+    "name": "Copper Knives",
+    "image": "img/artifact_030_copper_knives.png",
+    "weapon_type": "Dagger"
+  },
+  {
+    "entity": "weapons",
+    "id": 31,
+    "name": "Dusksteel Blades",
+    "image": "img/artifact_031_dusksteel_blades.png",
+    "weapon_type": "Dagger"
+  },
+  {
+    "entity": "weapons",
+    "id": 32,
+    "name": "Phantom Fangs",
+    "image": "img/artifact_032_phantom_fangs.png",
+    "weapon_type": "Dagger"
+  },
+  {
+    "entity": "weapons",
+    "id": 33,
+    "name": "Militia Mallet",
+    "image": "img/artifact_033_militia_mallet.png",
+    "weapon_type": "Hammer"
+  },
+  {
+    "entity": "weapons",
+    "id": 34,
+    "name": "Ironroot Crusher",
+    "image": "img/artifact_034_ironroot_crusher.png",
+    "weapon_type": "Hammer"
+  },
+  {
+    "entity": "weapons",
+    "id": 35,
+    "name": "Titan Breaker",
+    "image": "img/artifact_035_titan_breaker.png",
+    "weapon_type": "Hammer"
+  },
+  {
+    "entity": "weapons",
+    "id": 36,
+    "name": "Ashwood Spear",
+    "image": "img/artifact_036_ashwood_spear.png",
+    "weapon_type": "Spear"
+  },
+  {
+    "entity": "weapons",
+    "id": 37,
+    "name": "Iron Pike",
+    "image": "img/artifact_037_iron_pike.png",
+    "weapon_type": "Spear"
+  },
+  {
+    "entity": "weapons",
+    "id": 38,
+    "name": "Stormlance",
+    "image": "img/artifact_038_stormlance.png",
+    "weapon_type": "Spear"
+  },
+  {
+    "entity": "weapons",
+    "id": 39,
+    "name": "Sentinel Glaive",
+    "image": "img/artifact_039_sentinel_glaive.png",
+    "weapon_type": "Spear"
+  },
+  {
+    "entity": "weapons",
+    "id": 40,
+    "name": "Skyreach Halberd",
+    "image": "img/artifact_040_skyreach_halberd.png",
+    "weapon_type": "Spear"
+  },
+  {
+    "entity": "weapons",
+    "id": 41,
+    "name": "Novice Willow Wand",
+    "image": "img/artifact_041_novice_willow_wand.png",
+    "weapon_type": "Wand"
+  },
+  {
+    "entity": "weapons",
+    "id": 42,
+    "name": "Dawnmend Wand",
+    "image": "img/artifact_042_dawnmend_wand.png",
+    "weapon_type": "Wand"
+  },
+  {
+    "entity": "weapons",
+    "id": 43,
+    "name": "Sunstone Rod",
+    "image": "img/artifact_043_sunstone_rod.png",
+    "weapon_type": "Wand"
+  },
+  {
+    "entity": "weapons",
+    "id": 44,
+    "name": "Sanctuary Wand",
+    "image": "img/artifact_044_sanctuary_wand.png",
+    "weapon_type": "Wand"
+  },
+  {
+    "entity": "weapons",
+    "id": 45,
+    "name": "Aurora Scepter",
+    "image": "img/artifact_045_aurora_scepter.png",
+    "weapon_type": "Wand"
+  },
+  {
+    "entity": "armor",
+    "id": 11,
+    "name": "Dawnwarden Plate",
+    "image": "img/artifact_011_dawnwarden_plate.png"
+  },
+  {
+    "entity": "armor",
+    "id": 12,
+    "name": "Ranger Leather",
+    "image": "img/artifact_012_ranger_leather.png"
+  },
+  {
+    "entity": "armor",
+    "id": 13,
+    "name": "Emberweave Robes",
+    "image": "img/artifact_013_emberweave_robes.png"
+  },
+  {
+    "entity": "armor",
+    "id": 14,
+    "name": "Shadowhide Vest",
+    "image": "img/artifact_014_shadowhide_vest.png"
+  },
+  {
+    "entity": "armor",
+    "id": 15,
+    "name": "Stoneguard Bulwark",
+    "image": "img/artifact_015_stoneguard_bulwark.png"
+  },
+  {
+    "entity": "armor",
+    "id": 46,
+    "name": "Lancers Scale",
+    "image": "img/artifact_046_lancers_scale.png"
+  },
+  {
+    "entity": "armor",
+    "id": 47,
+    "name": "Dawnmender Vestments",
+    "image": "img/artifact_047_dawnmender_vestments.png"
+  },
+  {
+    "entity": "armor",
+    "id": 48,
+    "name": "Briarhide Mail",
+    "image": "img/artifact_048_briarhide_mail.png"
+  },
+  {
+    "entity": "armor",
+    "id": 49,
+    "name": "Swiftwind Jerkin",
+    "image": "img/artifact_049_swiftwind_jerkin.png"
+  },
+  {
+    "entity": "armor",
+    "id": 50,
+    "name": "Citadel Plate",
+    "image": "img/artifact_050_citadel_plate.png"
+  },
+  {
+    "entity": "items",
+    "id": 16,
+    "name": "Ruby Heart Pendant",
+    "image": "img/artifact_016_ruby_heart_pendant.png"
+  },
+  {
+    "entity": "items",
+    "id": 17,
+    "name": "Windrunner Charm",
+    "image": "img/artifact_017_windrunner_charm.png"
+  },
+  {
+    "entity": "items",
+    "id": 18,
+    "name": "Sapphire Focus",
+    "image": "img/artifact_018_sapphire_focus.png"
+  },
+  {
+    "entity": "items",
+    "id": 19,
+    "name": "Fang Signet",
+    "image": "img/artifact_019_fang_signet.png"
+  },
+  {
+    "entity": "items",
+    "id": 20,
+    "name": "Giant's Resolve",
+    "image": "img/artifact_020_giant_s_resolve.png"
+  },
+  {
+    "entity": "items",
+    "id": 51,
+    "name": "Amber Vitality Brooch",
+    "image": "img/artifact_051_amber_vitality_brooch.png"
+  },
+  {
+    "entity": "items",
+    "id": 52,
+    "name": "Moonwell Locket",
+    "image": "img/artifact_052_moonwell_locket.png"
+  },
+  {
+    "entity": "items",
+    "id": 53,
+    "name": "Falcon Feather Charm",
+    "image": "img/artifact_053_falcon_feather_charm.png"
+  },
+  {
+    "entity": "items",
+    "id": 54,
+    "name": "Iron Grip Ring",
+    "image": "img/artifact_054_iron_grip_ring.png"
+  },
+  {
+    "entity": "items",
+    "id": 55,
+    "name": "Emberstone Pendant",
+    "image": "img/artifact_055_emberstone_pendant.png"
+  },
+  {
+    "entity": "items",
+    "id": 56,
+    "name": "Oakheart Talisman",
+    "image": "img/artifact_056_oakheart_talisman.png"
+  },
+  {
+    "entity": "items",
+    "id": 57,
+    "name": "Quickstep Anklet",
+    "image": "img/artifact_057_quickstep_anklet.png"
+  },
+  {
+    "entity": "items",
+    "id": 58,
+    "name": "Sages Crystal",
+    "image": "img/artifact_058_sages_crystal.png"
+  },
+  {
+    "entity": "items",
+    "id": 59,
+    "name": "Duelists Crest",
+    "image": "img/artifact_059_duelists_crest.png"
+  },
+  {
+    "entity": "items",
+    "id": 60,
+    "name": "Lancers Knot",
+    "image": "img/artifact_060_lancers_knot.png"
+  },
+  {
+    "entity": "items",
+    "id": 61,
+    "name": "Mercy Pearl",
+    "image": "img/artifact_061_mercy_pearl.png"
+  },
+  {
+    "entity": "items",
+    "id": 62,
+    "name": "Obsidian Fang",
+    "image": "img/artifact_062_obsidian_fang.png"
+  },
+  {
+    "entity": "items",
+    "id": 63,
+    "name": "Stoneheart Idol",
+    "image": "img/artifact_063_stoneheart_idol.png"
+  },
+  {
+    "entity": "items",
+    "id": 64,
+    "name": "Twilight Compass",
+    "image": "img/artifact_064_twilight_compass.png"
+  },
+  {
+    "entity": "items",
+    "id": 65,
+    "name": "Phoenix Seal",
+    "image": "img/artifact_065_phoenix_seal.png"
+  }
+]

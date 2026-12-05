@@ -1,0 +1,1045 @@
+{
+  "armor": [
+    {
+      "Artifact_ID": 46,
+      "Name": "Lancers Scale",
+      "Stats": 206,
+      "Price": 330
+    },
+    {
+      "Artifact_ID": 47,
+      "Name": "Dawnmender Vestments",
+      "Stats": 207,
+      "Price": 260
+    },
+    {
+      "Artifact_ID": 48,
+      "Name": "Briarhide Mail",
+      "Stats": 208,
+      "Price": 420
+    },
+    {
+      "Artifact_ID": 49,
+      "Name": "Swiftwind Jerkin",
+      "Stats": 209,
+      "Price": 350
+    },
+    {
+      "Artifact_ID": 50,
+      "Name": "Citadel Plate",
+      "Stats": 210,
+      "Price": 800
+    }
+  ],
+  "armorstats": [
+    {
+      "Stat_ID": 206,
+      "Durability": 135,
+      "Defense": 18,
+      "Thorns": 1,
+      "ImpairMovement": 3
+    },
+    {
+      "Stat_ID": 207,
+      "Durability": 80,
+      "Defense": 9,
+      "Thorns": 0,
+      "ImpairMovement": 0
+    },
+    {
+      "Stat_ID": 208,
+      "Durability": 140,
+      "Defense": 16,
+      "Thorns": 8,
+      "ImpairMovement": 4
+    },
+    {
+      "Stat_ID": 209,
+      "Durability": 100,
+      "Defense": 13,
+      "Thorns": 0,
+      "ImpairMovement": 0
+    },
+    {
+      "Stat_ID": 210,
+      "Durability": 260,
+      "Defense": 42,
+      "Thorns": 4,
+      "ImpairMovement": 12
+    }
+  ],
+  "charactermoves": [
+    {
+      "CharcterID": 6,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 6,
+      "MoveID": 2
+    },
+    {
+      "CharcterID": 6,
+      "MoveID": 3
+    },
+    {
+      "CharcterID": 7,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 7,
+      "MoveID": 4
+    },
+    {
+      "CharcterID": 7,
+      "MoveID": 5
+    },
+    {
+      "CharcterID": 8,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 8,
+      "MoveID": 6
+    },
+    {
+      "CharcterID": 8,
+      "MoveID": 7
+    },
+    {
+      "CharcterID": 9,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 9,
+      "MoveID": 8
+    },
+    {
+      "CharcterID": 9,
+      "MoveID": 9
+    },
+    {
+      "CharcterID": 10,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 10,
+      "MoveID": 10
+    },
+    {
+      "CharcterID": 10,
+      "MoveID": 11
+    },
+    {
+      "CharcterID": 11,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 11,
+      "MoveID": 12
+    },
+    {
+      "CharcterID": 11,
+      "MoveID": 13
+    },
+    {
+      "CharcterID": 12,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 12,
+      "MoveID": 12
+    },
+    {
+      "CharcterID": 12,
+      "MoveID": 13
+    },
+    {
+      "CharcterID": 13,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 13,
+      "MoveID": 14
+    },
+    {
+      "CharcterID": 13,
+      "MoveID": 15
+    },
+    {
+      "CharcterID": 14,
+      "MoveID": 1
+    },
+    {
+      "CharcterID": 14,
+      "MoveID": 14
+    },
+    {
+      "CharcterID": 14,
+      "MoveID": 15
+    }
+  ],
+  "characters": [
+    {
+      "ID": 6,
+      "Name": "Serena Brightsteel",
+      "Class": "Swordsman",
+      "WeaponType": "Sword",
+      "Stats": 6,
+      "Description": "An agile duelist who sacrifices some armor for stronger, quicker sword strikes.",
+      "Image": "img/serena_01_standing.png"
+    },
+    {
+      "ID": 7,
+      "Name": "Rowan Hawkeye",
+      "Class": "Archer",
+      "WeaponType": "Bow",
+      "Stats": 7,
+      "Description": "A patient marksman with stronger shots and sturdier armor, but less speed than Lyra.",
+      "Image": "img/rowan_01_standing.png"
+    },
+    {
+      "ID": 8,
+      "Name": "Orin Frostwhisper",
+      "Class": "Mage",
+      "WeaponType": "Staff",
+      "Stats": 8,
+      "Description": "A careful frost mage who trades mobility for longer spell reach and modest protection.",
+      "Image": "img/orin_01_standing.png"
+    },
+    {
+      "ID": 9,
+      "Name": "Vex Duskrunner",
+      "Class": "Assassin",
+      "WeaponType": "Dagger",
+      "Stats": 9,
+      "Description": "A resilient infiltrator who trades a little burst damage and speed for survivability.",
+      "Image": "img/vex_01_standing.png"
+    },
+    {
+      "ID": 10,
+      "Name": "Hilda Ironroot",
+      "Class": "Tank",
+      "WeaponType": "Hammer",
+      "Stats": 10,
+      "Description": "A slow heavy defender with exceptional health and powerful hammer strikes.",
+      "Image": "img/hilda_01_standing.png"
+    },
+    {
+      "ID": 11,
+      "Name": "Darius Longreach",
+      "Class": "Spearman",
+      "WeaponType": "Spear",
+      "Stats": 11,
+      "Description": "A disciplined lancer who keeps melee attackers at spear reach and punishes reckless advances.",
+      "Image": "img/darius_01_standing.png"
+    },
+    {
+      "ID": 12,
+      "Name": "Nessa Stormlance",
+      "Class": "Spearman",
+      "WeaponType": "Spear",
+      "Stats": 12,
+      "Description": "A mobile lancer who favors fast thrusts and footwork over heavier protection.",
+      "Image": "img/nessa_01_standing.png"
+    },
+    {
+      "ID": 13,
+      "Name": "Elara Dawnmend",
+      "Class": "Healer",
+      "WeaponType": "Wand",
+      "Stats": 13,
+      "Description": "A support caster who restores health and steadies allies, with limited direct physical power.",
+      "Image": "img/elara_01_standing.png"
+    },
+    {
+      "ID": 14,
+      "Name": "Tomas Lightwell",
+      "Class": "Healer",
+      "WeaponType": "Wand",
+      "Stats": 14,
+      "Description": "A sturdy support caster who trades speed and mana capacity for greater resilience.",
+      "Image": "img/tomas_01_standing.png"
+    }
+  ],
+  "characterstats": [
+    {
+      "Stat_ID": 6,
+      "Health": 140,
+      "Defense": 26,
+      "Strength": 31,
+      "Mana": 45,
+      "Speed": 21,
+      "range": 1
+    },
+    {
+      "Stat_ID": 7,
+      "Health": 110,
+      "Defense": 18,
+      "Strength": 26,
+      "Mana": 50,
+      "Speed": 27,
+      "range": 8
+    },
+    {
+      "Stat_ID": 8,
+      "Health": 90,
+      "Defense": 14,
+      "Strength": 12,
+      "Mana": 140,
+      "Speed": 20,
+      "range": 8
+    },
+    {
+      "Stat_ID": 9,
+      "Health": 100,
+      "Defense": 16,
+      "Strength": 28,
+      "Mana": 60,
+      "Speed": 36,
+      "range": 1
+    },
+    {
+      "Stat_ID": 10,
+      "Health": 225,
+      "Defense": 42,
+      "Strength": 25,
+      "Mana": 25,
+      "Speed": 8,
+      "range": 1
+    },
+    {
+      "Stat_ID": 11,
+      "Health": 130,
+      "Defense": 22,
+      "Strength": 27,
+      "Mana": 45,
+      "Speed": 25,
+      "range": 3
+    },
+    {
+      "Stat_ID": 12,
+      "Health": 120,
+      "Defense": 20,
+      "Strength": 29,
+      "Mana": 50,
+      "Speed": 28,
+      "range": 3
+    },
+    {
+      "Stat_ID": 13,
+      "Health": 110,
+      "Defense": 18,
+      "Strength": 12,
+      "Mana": 160,
+      "Speed": 20,
+      "range": 5
+    },
+    {
+      "Stat_ID": 14,
+      "Health": 125,
+      "Defense": 20,
+      "Strength": 10,
+      "Mana": 145,
+      "Speed": 17,
+      "range": 5
+    },
+    {
+      "Stat_ID": 412,
+      "Health": -25,
+      "Defense": 0,
+      "Strength": 0,
+      "Mana": 0,
+      "Speed": 0,
+      "range": 0
+    },
+    {
+      "Stat_ID": 413,
+      "Health": -10,
+      "Defense": 0,
+      "Strength": 0,
+      "Mana": 0,
+      "Speed": -7,
+      "range": 0
+    },
+    {
+      "Stat_ID": 414,
+      "Health": 28,
+      "Defense": 0,
+      "Strength": 0,
+      "Mana": 0,
+      "Speed": 0,
+      "range": 0
+    },
+    {
+      "Stat_ID": 415,
+      "Health": 0,
+      "Defense": 12,
+      "Strength": 0,
+      "Mana": 0,
+      "Speed": 0,
+      "range": 0
+    }
+  ],
+  "compare": [
+    {
+      "Weak": "Assassin",
+      "Strong": "Spearman"
+    },
+    {
+      "Weak": "Spearman",
+      "Strong": "Mage"
+    },
+    {
+      "Weak": "Mage",
+      "Strong": "Healer"
+    },
+    {
+      "Weak": "Healer",
+      "Strong": "Swordsman"
+    }
+  ],
+  "items": [
+    {
+      "Artifact_ID": 51,
+      "Name": "Amber Vitality Brooch",
+      "Stats": 306,
+      "Price": 180
+    },
+    {
+      "Artifact_ID": 52,
+      "Name": "Moonwell Locket",
+      "Stats": 307,
+      "Price": 300
+    },
+    {
+      "Artifact_ID": 53,
+      "Name": "Falcon Feather Charm",
+      "Stats": 308,
+      "Price": 240
+    },
+    {
+      "Artifact_ID": 54,
+      "Name": "Iron Grip Ring",
+      "Stats": 309,
+      "Price": 250
+    },
+    {
+      "Artifact_ID": 55,
+      "Name": "Emberstone Pendant",
+      "Stats": 310,
+      "Price": 320
+    },
+    {
+      "Artifact_ID": 56,
+      "Name": "Oakheart Talisman",
+      "Stats": 311,
+      "Price": 330
+    },
+    {
+      "Artifact_ID": 57,
+      "Name": "Quickstep Anklet",
+      "Stats": 312,
+      "Price": 280
+    },
+    {
+      "Artifact_ID": 58,
+      "Name": "Sages Crystal",
+      "Stats": 313,
+      "Price": 380
+    },
+    {
+      "Artifact_ID": 59,
+      "Name": "Duelists Crest",
+      "Stats": 314,
+      "Price": 300
+    },
+    {
+      "Artifact_ID": 60,
+      "Name": "Lancers Knot",
+      "Stats": 315,
+      "Price": 270
+    },
+    {
+      "Artifact_ID": 61,
+      "Name": "Mercy Pearl",
+      "Stats": 316,
+      "Price": 350
+    },
+    {
+      "Artifact_ID": 62,
+      "Name": "Obsidian Fang",
+      "Stats": 317,
+      "Price": 390
+    },
+    {
+      "Artifact_ID": 63,
+      "Name": "Stoneheart Idol",
+      "Stats": 318,
+      "Price": 420
+    },
+    {
+      "Artifact_ID": 64,
+      "Name": "Twilight Compass",
+      "Stats": 319,
+      "Price": 310
+    },
+    {
+      "Artifact_ID": 65,
+      "Name": "Phoenix Seal",
+      "Stats": 320,
+      "Price": 600
+    }
+  ],
+  "itemstats": [
+    {
+      "Stat_ID": 306,
+      "Durability": 70,
+      "Health": 20,
+      "Damage": 0,
+      "Strength": 0,
+      "Speed": 0,
+      "Mana": 5
+    },
+    {
+      "Stat_ID": 307,
+      "Durability": 75,
+      "Health": 10,
+      "Damage": 0,
+      "Strength": 0,
+      "Speed": 0,
+      "Mana": 35
+    },
+    {
+      "Stat_ID": 308,
+      "Durability": 55,
+      "Health": 0,
+      "Damage": 2,
+      "Strength": 0,
+      "Speed": 5,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 309,
+      "Durability": 90,
+      "Health": 0,
+      "Damage": 1,
+      "Strength": 6,
+      "Speed": 0,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 310,
+      "Durability": 65,
+      "Health": 0,
+      "Damage": 7,
+      "Strength": 0,
+      "Speed": 0,
+      "Mana": 10
+    },
+    {
+      "Stat_ID": 311,
+      "Durability": 110,
+      "Health": 40,
+      "Damage": 0,
+      "Strength": 2,
+      "Speed": -1,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 312,
+      "Durability": 60,
+      "Health": 0,
+      "Damage": 0,
+      "Strength": 0,
+      "Speed": 8,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 313,
+      "Durability": 70,
+      "Health": 0,
+      "Damage": 2,
+      "Strength": 0,
+      "Speed": -1,
+      "Mana": 55
+    },
+    {
+      "Stat_ID": 314,
+      "Durability": 80,
+      "Health": 10,
+      "Damage": 3,
+      "Strength": 3,
+      "Speed": 2,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 315,
+      "Durability": 85,
+      "Health": 15,
+      "Damage": 2,
+      "Strength": 4,
+      "Speed": 0,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 316,
+      "Durability": 75,
+      "Health": 25,
+      "Damage": 0,
+      "Strength": 0,
+      "Speed": 1,
+      "Mana": 25
+    },
+    {
+      "Stat_ID": 317,
+      "Durability": 60,
+      "Health": -10,
+      "Damage": 8,
+      "Strength": 5,
+      "Speed": 1,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 318,
+      "Durability": 130,
+      "Health": 60,
+      "Damage": 0,
+      "Strength": 4,
+      "Speed": -4,
+      "Mana": 0
+    },
+    {
+      "Stat_ID": 319,
+      "Durability": 80,
+      "Health": 0,
+      "Damage": 3,
+      "Strength": 0,
+      "Speed": 4,
+      "Mana": 15
+    },
+    {
+      "Stat_ID": 320,
+      "Durability": 100,
+      "Health": 35,
+      "Damage": 4,
+      "Strength": 2,
+      "Speed": 2,
+      "Mana": 25
+    }
+  ],
+  "move": [
+    {
+      "Move_ID": 12,
+      "Name": "Lunging Thrust",
+      "Cooldown": 2,
+      "Effects": 412
+    },
+    {
+      "Move_ID": 13,
+      "Name": "Sweeping Trip",
+      "Cooldown": 3,
+      "Effects": 413
+    },
+    {
+      "Move_ID": 14,
+      "Name": "Restoring Light",
+      "Cooldown": 2,
+      "Effects": 414
+    },
+    {
+      "Move_ID": 15,
+      "Name": "Sanctuary",
+      "Cooldown": 3,
+      "Effects": 415
+    }
+  ],
+  "usableweapons": [
+    {
+      "CharacterClass": "Spearman",
+      "WeaponType": "Spear"
+    },
+    {
+      "CharacterClass": "Healer",
+      "WeaponType": "Wand"
+    }
+  ],
+  "weapons": [
+    {
+      "Artifact_ID": 21,
+      "Name": "Recruit Saber",
+      "Stats": 111,
+      "Price": 60
+    },
+    {
+      "Artifact_ID": 22,
+      "Name": "Silver Bastion",
+      "Stats": 112,
+      "Price": 350
+    },
+    {
+      "Artifact_ID": 23,
+      "Name": "Royal Greatblade",
+      "Stats": 113,
+      "Price": 900
+    },
+    {
+      "Artifact_ID": 24,
+      "Name": "Willow Shortbow",
+      "Stats": 114,
+      "Price": 55
+    },
+    {
+      "Artifact_ID": 25,
+      "Name": "Hunters Recurve",
+      "Stats": 115,
+      "Price": 320
+    },
+    {
+      "Artifact_ID": 26,
+      "Name": "Stormstring Bow",
+      "Stats": 116,
+      "Price": 880
+    },
+    {
+      "Artifact_ID": 27,
+      "Name": "Willow Sparkstaff",
+      "Stats": 117,
+      "Price": 65
+    },
+    {
+      "Artifact_ID": 28,
+      "Name": "Frostglass Staff",
+      "Stats": 118,
+      "Price": 380
+    },
+    {
+      "Artifact_ID": 29,
+      "Name": "Archmage Scepter",
+      "Stats": 119,
+      "Price": 950
+    },
+    {
+      "Artifact_ID": 30,
+      "Name": "Copper Knives",
+      "Stats": 120,
+      "Price": 50
+    },
+    {
+      "Artifact_ID": 31,
+      "Name": "Dusksteel Blades",
+      "Stats": 121,
+      "Price": 330
+    },
+    {
+      "Artifact_ID": 32,
+      "Name": "Phantom Fangs",
+      "Stats": 122,
+      "Price": 900
+    },
+    {
+      "Artifact_ID": 33,
+      "Name": "Militia Mallet",
+      "Stats": 123,
+      "Price": 70
+    },
+    {
+      "Artifact_ID": 34,
+      "Name": "Ironroot Crusher",
+      "Stats": 124,
+      "Price": 370
+    },
+    {
+      "Artifact_ID": 35,
+      "Name": "Titan Breaker",
+      "Stats": 125,
+      "Price": 980
+    },
+    {
+      "Artifact_ID": 36,
+      "Name": "Ashwood Spear",
+      "Stats": 126,
+      "Price": 65
+    },
+    {
+      "Artifact_ID": 37,
+      "Name": "Iron Pike",
+      "Stats": 127,
+      "Price": 160
+    },
+    {
+      "Artifact_ID": 38,
+      "Name": "Stormlance",
+      "Stats": 128,
+      "Price": 380
+    },
+    {
+      "Artifact_ID": 39,
+      "Name": "Sentinel Glaive",
+      "Stats": 129,
+      "Price": 680
+    },
+    {
+      "Artifact_ID": 40,
+      "Name": "Skyreach Halberd",
+      "Stats": 130,
+      "Price": 950
+    },
+    {
+      "Artifact_ID": 41,
+      "Name": "Novice Willow Wand",
+      "Stats": 131,
+      "Price": 60
+    },
+    {
+      "Artifact_ID": 42,
+      "Name": "Dawnmend Wand",
+      "Stats": 132,
+      "Price": 150
+    },
+    {
+      "Artifact_ID": 43,
+      "Name": "Sunstone Rod",
+      "Stats": 133,
+      "Price": 340
+    },
+    {
+      "Artifact_ID": 44,
+      "Name": "Sanctuary Wand",
+      "Stats": 134,
+      "Price": 620
+    },
+    {
+      "Artifact_ID": 45,
+      "Name": "Aurora Scepter",
+      "Stats": 135,
+      "Price": 900
+    }
+  ],
+  "weaponstats": [
+    {
+      "Stat_ID": 111,
+      "Durability": 80,
+      "Mana": 0,
+      "Knockback": 1,
+      "AttackSpeed": 11,
+      "Damage": 12,
+      "Parry": 8
+    },
+    {
+      "Stat_ID": 112,
+      "Durability": 130,
+      "Mana": 0,
+      "Knockback": 2,
+      "AttackSpeed": 9,
+      "Damage": 20,
+      "Parry": 25
+    },
+    {
+      "Stat_ID": 113,
+      "Durability": 160,
+      "Mana": 0,
+      "Knockback": 5,
+      "AttackSpeed": 7,
+      "Damage": 36,
+      "Parry": 12
+    },
+    {
+      "Stat_ID": 114,
+      "Durability": 55,
+      "Mana": 0,
+      "Knockback": 0,
+      "AttackSpeed": 15,
+      "Damage": 10,
+      "Parry": 0
+    },
+    {
+      "Stat_ID": 115,
+      "Durability": 90,
+      "Mana": 0,
+      "Knockback": 1,
+      "AttackSpeed": 13,
+      "Damage": 20,
+      "Parry": 0
+    },
+    {
+      "Stat_ID": 116,
+      "Durability": 110,
+      "Mana": 0,
+      "Knockback": 3,
+      "AttackSpeed": 11,
+      "Damage": 34,
+      "Parry": 0
+    },
+    {
+      "Stat_ID": 117,
+      "Durability": 55,
+      "Mana": 3,
+      "Knockback": 0,
+      "AttackSpeed": 9,
+      "Damage": 12,
+      "Parry": 2
+    },
+    {
+      "Stat_ID": 118,
+      "Durability": 85,
+      "Mana": 6,
+      "Knockback": 2,
+      "AttackSpeed": 8,
+      "Damage": 26,
+      "Parry": 4
+    },
+    {
+      "Stat_ID": 119,
+      "Durability": 110,
+      "Mana": 10,
+      "Knockback": 3,
+      "AttackSpeed": 7,
+      "Damage": 40,
+      "Parry": 6
+    },
+    {
+      "Stat_ID": 120,
+      "Durability": 45,
+      "Mana": 0,
+      "Knockback": 0,
+      "AttackSpeed": 19,
+      "Damage": 8,
+      "Parry": 3
+    },
+    {
+      "Stat_ID": 121,
+      "Durability": 75,
+      "Mana": 0,
+      "Knockback": 1,
+      "AttackSpeed": 20,
+      "Damage": 16,
+      "Parry": 10
+    },
+    {
+      "Stat_ID": 122,
+      "Durability": 95,
+      "Mana": 0,
+      "Knockback": 1,
+      "AttackSpeed": 24,
+      "Damage": 25,
+      "Parry": 8
+    },
+    {
+      "Stat_ID": 123,
+      "Durability": 100,
+      "Mana": 0,
+      "Knockback": 3,
+      "AttackSpeed": 6,
+      "Damage": 17,
+      "Parry": 7
+    },
+    {
+      "Stat_ID": 124,
+      "Durability": 150,
+      "Mana": 0,
+      "Knockback": 6,
+      "AttackSpeed": 5,
+      "Damage": 31,
+      "Parry": 12
+    },
+    {
+      "Stat_ID": 125,
+      "Durability": 210,
+      "Mana": 0,
+      "Knockback": 10,
+      "AttackSpeed": 3,
+      "Damage": 48,
+      "Parry": 18
+    },
+    {
+      "Stat_ID": 126,
+      "Durability": 75,
+      "Mana": 0,
+      "Knockback": 2,
+      "AttackSpeed": 11,
+      "Damage": 13,
+      "Parry": 8
+    },
+    {
+      "Stat_ID": 127,
+      "Durability": 100,
+      "Mana": 0,
+      "Knockback": 3,
+      "AttackSpeed": 10,
+      "Damage": 19,
+      "Parry": 12
+    },
+    {
+      "Stat_ID": 128,
+      "Durability": 125,
+      "Mana": 0,
+      "Knockback": 4,
+      "AttackSpeed": 12,
+      "Damage": 25,
+      "Parry": 14
+    },
+    {
+      "Stat_ID": 129,
+      "Durability": 150,
+      "Mana": 0,
+      "Knockback": 5,
+      "AttackSpeed": 10,
+      "Damage": 32,
+      "Parry": 20
+    },
+    {
+      "Stat_ID": 130,
+      "Durability": 175,
+      "Mana": 0,
+      "Knockback": 6,
+      "AttackSpeed": 9,
+      "Damage": 39,
+      "Parry": 18
+    },
+    {
+      "Stat_ID": 131,
+      "Durability": 50,
+      "Mana": 2,
+      "Knockback": 0,
+      "AttackSpeed": 12,
+      "Damage": 7,
+      "Parry": 0
+    },
+    {
+      "Stat_ID": 132,
+      "Durability": 65,
+      "Mana": 3,
+      "Knockback": 0,
+      "AttackSpeed": 13,
+      "Damage": 11,
+      "Parry": 1
+    },
+    {
+      "Stat_ID": 133,
+      "Durability": 80,
+      "Mana": 4,
+      "Knockback": 1,
+      "AttackSpeed": 12,
+      "Damage": 16,
+      "Parry": 2
+    },
+    {
+      "Stat_ID": 134,
+      "Durability": 95,
+      "Mana": 5,
+      "Knockback": 1,
+      "AttackSpeed": 11,
+      "Damage": 21,
+      "Parry": 3
+    },
+    {
+      "Stat_ID": 135,
+      "Durability": 110,
+      "Mana": 6,
+      "Knockback": 2,
+      "AttackSpeed": 10,
+      "Damage": 27,
+      "Parry": 4
+    }
+  ]
+}
