@@ -9,6 +9,161 @@
     <title>Artifact Comparison | Realm of Heroes</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ARTIFACT COMPARISON SUMMARY */
+
+        .artifact-summary-layout {
+            display: grid;
+            grid-template-columns: minmax(150px, 1fr) minmax(200px, 1.1fr) minmax(150px, 1fr);
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .artifact-summary-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .artifact-summary-panel h3 {
+            color: var(--gold);
+            text-align: center;
+            margin: 0;
+        }
+
+        .artifact-summary-image {
+            width: 100%;
+            max-width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid var(--gold);
+            border-radius: 5px;
+            background: rgba(30, 21, 17, 0.8);
+            box-shadow: 0 0 8px rgba(242, 198, 109, 0.35);
+        }
+
+        .artifact-summary-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .artifact-image-placeholder {
+            color: var(--text-muted);
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .artifact-summary-category {
+            color: var(--text-muted);
+            text-align: center;
+            margin: 0;
+        }
+
+        .artifact-summary-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .artifact-summary-stat-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .artifact-summary-stat-name {
+            color: var(--gold);
+            font-weight: 700;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .artifact-summary-stat-bar {
+            display: flex;
+            width: 100%;
+            height: 25px;
+            overflow: hidden;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        .artifact-summary-stat-value {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            transition: width 0.3s ease;
+        }
+
+        .artifact-summary-stat-value.winning-stat {
+            background: #16a66a;
+        }
+
+        .artifact-summary-stat-value.losing-stat {
+            background: #c43b35;
+        }
+
+        .artifact-summary-stat-value.tied-stat {
+            background: #987744;
+        }
+
+        .artifact-summary-result {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 750px) {
+
+            .artifact-summary-layout {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .artifact-summary-bars {
+                grid-column: 1 / -1;
+                grid-row: 2;
+            }
+
+            .artifact-summary-image {
+                height: 170px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .artifact-summary-layout {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .artifact-summary-image {
+                height: 135px;
+            }
+
+            .artifact-summary-panel h3 {
+                font-size: 15px;
+            }
+
+        }
+    </style>
+
 </head>
 
 <body>
@@ -20,9 +175,9 @@
 
         <div class="top-logo">
             <a href="index.html">
-        <img src="assets/logos/roh-icon.png" alt="Realm of Heroes">
+                <img src="assets/logos/roh-icon.png" alt="Realm of Heroes">
+            </a>
         </div>
-
 
         <nav class="top-navigation">
             <a href="heroes.html">Heroes</a>
@@ -43,11 +198,12 @@
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
 
-       <div class="mini-logo">
+        <div class="mini-logo">
             <a href="index.html">
-        <img src="assets/logos/roh-simplified-logo.png" alt="Realm of Heroes">
-    </a>
+                <img src="assets/logos/roh-simplified-logo.png" alt="Realm of Heroes">
+            </a>
         </div>
+
         <nav>
 
             <a href="index.html">Main Page</a>
@@ -290,12 +446,11 @@ const artifacts = [
         id: 1,
         name: "Example Staff",
         category: "Weapon",
-
+        image: "",
         durability: 100,
         attackPower: 15,
         attackSpeed: 20,
         defense: 5,
-
         class: "Mage"
     },
 
@@ -303,12 +458,11 @@ const artifacts = [
         id: 2,
         name: "Example Sword",
         category: "Weapon",
-
+        image: "",
         durability: 80,
         attackPower: 30,
         attackSpeed: 10,
         defense: 40,
-
         class: "Warrior"
     },
 
@@ -316,12 +470,11 @@ const artifacts = [
         id: 3,
         name: "Example Robe",
         category: "Armor",
-
+        image: "",
         durability: 90,
         attackPower: 0,
         attackSpeed: 5,
         defense: 50,
-
         class: "N/A"
     },
 
@@ -329,12 +482,11 @@ const artifacts = [
         id: 4,
         name: "Example Ring",
         category: "Item",
-
+        image: "",
         durability: 60,
         attackPower: 10,
         attackSpeed: 15,
         defense: 10,
-
         class: "N/A"
     }
 
@@ -595,12 +747,17 @@ function updateArtifactComparison() {
 
 
 // ========================================
-// COMPARISON SUMMARY
+// GENERATE VISUAL COMPARISON SUMMARY
 // ========================================
 
 function updateArtifactSummary(artifactOne, artifactTwo) {
 
     const summary = document.getElementById("artifact-summary-content");
+
+    summary.replaceChildren();
+
+
+    // CHECK ARTIFACT SELECTION
 
     if (!artifactOne || !artifactTwo) {
 
@@ -612,6 +769,8 @@ function updateArtifactSummary(artifactOne, artifactTwo) {
     }
 
 
+    // PREVENT COMPARING THE SAME ARTIFACT
+
     if (artifactOne.id === artifactTwo.id) {
 
         summary.textContent =
@@ -622,111 +781,264 @@ function updateArtifactSummary(artifactOne, artifactTwo) {
     }
 
 
-    const stats = [
+    // CREATE MAIN SUMMARY LAYOUT
+
+    const layout = document.createElement("div");
+
+    layout.className = "artifact-summary-layout";
+
+
+    // CREATE ARTIFACT IMAGE PANELS
+
+    function createArtifactPanel(artifact) {
+
+        const panel = document.createElement("div");
+
+        panel.className = "artifact-summary-panel";
+
+
+        const name = document.createElement("h3");
+
+        name.textContent = artifact.name;
+
+
+        const imageContainer = document.createElement("div");
+
+        imageContainer.className = "artifact-summary-image";
+
+
+        if (artifact.image) {
+
+            const image = document.createElement("img");
+
+            image.src = artifact.image;
+
+            image.alt = artifact.name;
+
+            image.onerror = function () {
+
+                imageContainer.innerHTML = `
+                    <div class="artifact-image-placeholder">
+                        Artifact image unavailable
+                    </div>
+                `;
+
+            };
+
+            imageContainer.appendChild(image);
+
+        } else {
+
+            imageContainer.innerHTML = `
+                <div class="artifact-image-placeholder">
+                    Artifact image placeholder
+                </div>
+            `;
+
+        }
+
+
+        const category = document.createElement("p");
+
+        category.className = "artifact-summary-category";
+
+        category.textContent = artifact.category;
+
+
+        panel.appendChild(name);
+
+        panel.appendChild(imageContainer);
+
+        panel.appendChild(category);
+
+        return panel;
+
+    }
+
+
+    const artifactOnePanel = createArtifactPanel(artifactOne);
+
+    const artifactTwoPanel = createArtifactPanel(artifactTwo);
+
+
+    // STATISTICS SHOWN IN THE VISUAL COMPARISON
+
+    const comparisonStats = [
 
         { key: "durability", name: "Durability" },
-
         { key: "attackPower", name: "Attack Power" },
-
         { key: "attackSpeed", name: "Attack Speed" },
-
         { key: "defense", name: "Defense" }
 
     ];
 
 
-    const artifactOneAdvantages = [];
+    // CREATE CENTER STAT BAR SECTION
 
-    const artifactTwoAdvantages = [];
+    const statBars = document.createElement("div");
 
-    const equalStats = [];
+    statBars.className = "artifact-summary-bars";
 
 
-    stats.forEach(stat => {
+    let artifactOneWins = 0;
 
-        const valueOne = artifactOne[stat.key];
+    let artifactTwoWins = 0;
 
-        const valueTwo = artifactTwo[stat.key];
+    let tiedStats = 0;
 
+
+    // GENERATE EACH STAT BAR
+
+    comparisonStats.forEach(stat => {
+
+        const valueOne = Number(artifactOne[stat.key]);
+
+        const valueTwo = Number(artifactTwo[stat.key]);
+
+        const total = valueOne + valueTwo;
+
+
+        const row = document.createElement("div");
+
+        row.className = "artifact-summary-stat-row";
+
+
+        const statName = document.createElement("div");
+
+        statName.className = "artifact-summary-stat-name";
+
+        statName.textContent = stat.name;
+
+
+        const bar = document.createElement("div");
+
+        bar.className = "artifact-summary-stat-bar";
+
+
+        const leftValue = document.createElement("div");
+
+        leftValue.className = "artifact-summary-stat-value";
+
+
+        const rightValue = document.createElement("div");
+
+        rightValue.className = "artifact-summary-stat-value";
+
+
+        // CALCULATE EACH SIDE OF THE BAR
+
+        let leftPercentage = 50;
+
+        let rightPercentage = 50;
+
+        if (total > 0) {
+
+            leftPercentage = (valueOne / total) * 100;
+
+            rightPercentage = (valueTwo / total) * 100;
+
+        }
+
+
+        leftValue.style.width = `${leftPercentage}%`;
+
+        rightValue.style.width = `${rightPercentage}%`;
+
+
+        leftValue.textContent = valueOne;
+
+        rightValue.textContent = valueTwo;
+
+
+        // DETERMINE WHICH ARTIFACT HAS THE HIGHER VALUE
 
         if (valueOne > valueTwo) {
 
-            artifactOneAdvantages.push(stat.name);
+            artifactOneWins++;
+
+            leftValue.classList.add("winning-stat");
+
+            rightValue.classList.add("losing-stat");
+
+        } else if (valueTwo > valueOne) {
+
+            artifactTwoWins++;
+
+            leftValue.classList.add("losing-stat");
+
+            rightValue.classList.add("winning-stat");
+
+        } else {
+
+            tiedStats++;
+
+            leftValue.classList.add("tied-stat");
+
+            rightValue.classList.add("tied-stat");
 
         }
 
-        else if (valueTwo > valueOne) {
 
-            artifactTwoAdvantages.push(stat.name);
+        bar.appendChild(leftValue);
 
-        }
+        bar.appendChild(rightValue);
 
-        else {
 
-            equalStats.push(stat.name);
+        row.appendChild(statName);
 
-        }
+        row.appendChild(bar);
+
+        statBars.appendChild(row);
 
     });
 
 
-    // BUILD SUMMARY
+    // ADD ARTIFACT PANELS AND STAT BARS
 
-    const sections = [
+    layout.appendChild(artifactOnePanel);
 
-        {
-            name: artifactOne.name,
-            advantages: artifactOneAdvantages
-        },
+    layout.appendChild(statBars);
 
-        {
-            name: artifactTwo.name,
-            advantages: artifactTwoAdvantages
-        }
-
-    ];
+    layout.appendChild(artifactTwoPanel);
 
 
-    summary.replaceChildren();
+    // CREATE COMPARISON RESULT
+
+    const result = document.createElement("p");
+
+    result.className = "artifact-summary-result";
 
 
-    sections.forEach(section => {
+    if (artifactOneWins > artifactTwoWins) {
 
-        const container = document.createElement("div");
+        result.textContent =
+            `${artifactOne.name} has the advantage in more statistics.`;
 
-        container.className = "artifact-summary-card";
+    } else if (artifactTwoWins > artifactOneWins) {
 
+        result.textContent =
+            `${artifactTwo.name} has the advantage in more statistics.`;
 
-        const heading = document.createElement("h3");
+    } else {
 
-        heading.textContent = section.name;
-
-        container.appendChild(heading);
-
-
-        const description = document.createElement("p");
-
-        description.textContent = section.advantages.length > 0
-            ? `Higher statistics: ${section.advantages.join(", ")}`
-            : "No higher statistics.";
-
-        container.appendChild(description);
-
-        summary.appendChild(container);
-
-    });
-
-
-    if (equalStats.length > 0) {
-
-        const equalDescription = document.createElement("p");
-
-        equalDescription.textContent =
-            `Equal statistics: ${equalStats.join(", ")}`;
-
-        summary.appendChild(equalDescription);
+        result.textContent =
+            "Both artifacts have an equal number of higher statistics.";
 
     }
+
+
+    if (tiedStats > 0) {
+
+        result.textContent += ` ${tiedStats} statistics are tied.`;
+
+    }
+
+
+    // ADD EVERYTHING TO THE SUMMARY
+
+    summary.appendChild(layout);
+
+    summary.appendChild(result);
 
 }
 
