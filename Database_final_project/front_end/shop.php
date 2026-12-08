@@ -1,5 +1,65 @@
 <?php
 require 'db.php';
+
+// Pull every weapon, armor, and item with its stats in one query.
+// The columns are renamed to match what the shop cards below expect.
+$result = $conn->query("
+    SELECT
+        weapons.Artifact_ID AS id,
+        weapons.Name AS name,
+        'Weapon' AS category,
+        weapons.Price AS price,
+        weaponstats.Durability AS durability,
+        weaponstats.Damage AS attackPower,
+        weaponstats.AttackSpeed AS attackSpeed,
+        weaponstats.Parry AS defense
+    FROM weapons JOIN weaponstats ON weapons.Stats = weaponstats.Stat_ID
+
+    UNION ALL
+
+    SELECT
+        armor.Artifact_ID,
+        armor.Name,
+        'Armor',
+        armor.Price,
+        armorstats.Durability,
+        0,
+        0,
+        armorstats.Defense
+    FROM armor JOIN armorstats ON armor.Stats = armorstats.Stat_ID
+
+    UNION ALL
+
+    SELECT
+        items.Artifact_ID,
+        items.Name,
+        'Item',
+        items.Price,
+        itemstats.Durability,
+        itemstats.Damage,
+        itemstats.Speed,
+        0
+    FROM items JOIN itemstats ON items.Stats = itemstats.Stat_ID
+
+    ORDER BY id
+");
+
+$shopItems = [];
+
+while ($row = $result->fetch_assoc()) {
+    $shopItems[] = [
+        "id"          => (int) $row["id"],
+        "name"        => $row["name"],
+        "category"    => $row["category"],
+        "price"       => (int) $row["price"],
+        "image"       => "",     // no artifact images in the database yet
+        "durability"  => (int) $row["durability"],
+        "attackPower" => (int) $row["attackPower"],
+        "attackSpeed" => (int) $row["attackSpeed"],
+        "defense"     => (int) $row["defense"],
+        "class"       => "N/A"   // no weapon type / class link in the database yet
+    ];
+}
 ?>
 
 <!DOCTYPE html>
@@ -158,7 +218,7 @@ require 'db.php';
 
                 <div id="shop-item-grid" class="shop-item-grid">
 
-                    <!-- TEMPORARY SAMPLE ITEMS WILL BE DISPLAYED HERE -->
+                    <!-- SHOP ITEMS FROM THE DATABASE ARE DISPLAYED HERE -->
 
                 </div>
 
@@ -179,118 +239,12 @@ require 'db.php';
 <script>
 
 // ========================================
-// TEMPORARY SHOP DATA
-// These examples will eventually come
-// from the database.
+// SHOP DATA
+// Loaded from the database by the PHP
+// at the top of this page.
 // ========================================
 
-const shopItems = [
-
-    {
-        id: 1,
-        name: "Wooden Bow",
-        category: "Weapon",
-        price: 50,
-        image: "",
-        durability: 40,
-        attackPower: 5,
-        attackSpeed: 6,
-        defense: 0,
-        class: "Archer"
-    },
-
-    {
-        id: 2,
-        name: "Rune Sword",
-        category: "Weapon",
-        price: 500,
-        image: "",
-        durability: 90,
-        attackPower: 15,
-        attackSpeed: 35,
-        defense: 5,
-        class: "Swordman"
-    },
-
-    {
-        id: 3,
-        name: "Dark Paladin Armor",
-        category: "Armor",
-        price: 990,
-        image: "",
-        durability: 80,
-        attackPower: 0,
-        attackSpeed: 0,
-        defense: 60,
-        class: "Swordman"
-    },
-
-    {
-        id: 4,
-        name: "Infernal Saber",
-        category: "Weapon",
-        price: 1300,
-        image: "",
-        durability: 70,
-        attackPower: 35,
-        attackSpeed: 40,
-        defense: 15,
-        class: "Swordman"
-    },
-
-    {
-        id: 5,
-        name: "Radiant Divine Spear",
-        category: "Weapon",
-        price: 1500,
-        image: "",
-        durability: 40,
-        attackPower: 15,
-        attackSpeed: 55,
-        defense: 30,
-        class: "Spearman"
-    },
-
-    {
-        id: 6,
-        name: "Crossbow",
-        category: "Weapon",
-        price: 1500,
-        image: "",
-        durability: 60,
-        attackPower: 55,
-        attackSpeed: 2,
-        defense: 0,
-        class: "Archer"
-    },
-
-    {
-        id: 7,
-        name: "Example Ring",
-        category: "Item",
-        price: 250,
-        image: "",
-        durability: 50,
-        attackPower: 5,
-        attackSpeed: 5,
-        defense: 5,
-        class: "N/A"
-    },
-
-    {
-        id: 8,
-        name: "Example Amulet",
-        category: "Item",
-        price: 400,
-        image: "",
-        durability: 60,
-        attackPower: 10,
-        attackSpeed: 0,
-        defense: 10,
-        class: "N/A"
-    }
-
-];
+const shopItems = <?= json_encode($shopItems, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
 
 // ========================================
