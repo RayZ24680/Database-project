@@ -9,6 +9,11 @@ $result = $conn->query("
         weapons.Name AS name,
         'Weapon' AS category,
         weapons.Price AS price,
+        weapons.Image AS image,
+        (SELECT GROUP_CONCAT(DISTINCT usableweapons.CharacterClass
+                             ORDER BY usableweapons.CharacterClass SEPARATOR ', ')
+            FROM usableweapons
+            WHERE usableweapons.WeaponType = weapons.type) AS class,
         weaponstats.Durability AS durability,
         weaponstats.Damage AS attackPower,
         weaponstats.AttackSpeed AS attackSpeed,
@@ -22,6 +27,8 @@ $result = $conn->query("
         armor.Name,
         'Armor',
         armor.Price,
+        armor.Image,
+        NULL,
         armorstats.Durability,
         0,
         0,
@@ -35,6 +42,8 @@ $result = $conn->query("
         items.Name,
         'Item',
         items.Price,
+        items.Image,
+        NULL,
         itemstats.Durability,
         itemstats.Damage,
         itemstats.Speed,
@@ -47,17 +56,29 @@ $result = $conn->query("
 $shopItems = [];
 
 while ($row = $result->fetch_assoc()) {
+
+    // Image paths are saved in the database with quotes and backslashes
+    // (like "img\\artifact_001_iron_longsword.png"), so clean them up first.
+    // If the picture file is missing, leave it empty so the placeholder shows.
+    $image = str_replace("\\", "/", trim($row["image"], "\"' "));
+
+    if ($image === "" || !file_exists(__DIR__ . "/" . $image)) {
+        $image = "";
+    }
+
     $shopItems[] = [
         "id"          => (int) $row["id"],
         "name"        => $row["name"],
         "category"    => $row["category"],
         "price"       => (int) $row["price"],
-        "image"       => "",     // no artifact images in the database yet
+        "image"       => $image,
         "durability"  => (int) $row["durability"],
         "attackPower" => (int) $row["attackPower"],
         "attackSpeed" => (int) $row["attackSpeed"],
         "defense"     => (int) $row["defense"],
-        "class"       => "N/A"   // no weapon type / class link in the database yet
+        "class"       => $row["class"] ?? "N/A",   // only weapons have a class
+        // a weapon type can be used by more than one class, so keep a list for the filter
+        "classes"     => $row["class"] !== null ? explode(", ", $row["class"]) : []
     ];
 }
 ?>
@@ -272,9 +293,7 @@ const noResults = document.getElementById("shop-no-results");
 
 const availableClasses = [
     ...new Set(
-        shopItems
-            .map(item => item.class)
-            .filter(itemClass => itemClass !== "N/A")
+        shopItems.flatMap(item => item.classes)
     )
 ];
 
@@ -454,7 +473,7 @@ function updateShop() {
     if (selectedClass !== "all") {
 
         filteredItems = filteredItems.filter(
-            item => item.class === selectedClass
+            item => item.classes.includes(selectedClass)
         );
 
     }

@@ -1,5 +1,38 @@
 <?php
 require 'db.php';
+
+// Pull every character with its stats.
+// The columns are renamed to match what the comparison script below expects.
+$result = $conn->query("
+    SELECT
+        characters.ID AS id,
+        characters.Name AS name,
+        characters.Class AS class,
+        characterstats.Health AS hp,
+        characterstats.Mana AS mana,
+        characterstats.Strength AS strength,
+        characterstats.Defense AS defense,
+        characterstats.Speed AS attackSpeed
+    FROM characters
+    JOIN characterstats ON characters.Stats = characterstats.Stat_ID
+    ORDER BY characters.ID
+");
+
+$characters = [];
+
+while ($row = $result->fetch_assoc()) {
+    $characters[] = [
+        "id"          => (int) $row["id"],
+        "name"        => $row["name"],
+        "class"       => $row["class"],
+        "hp"          => (int) $row["hp"],
+        "mana"        => (int) $row["mana"],
+        "strength"    => (int) $row["strength"],
+        "defense"     => (int) $row["defense"],
+        "attackSpeed" => (int) $row["attackSpeed"],
+        "agility"     => null   // the database has no agility stat
+    ];
+}
 ?>
 
 <!DOCTYPE html>
@@ -24,6 +57,7 @@ require 'db.php';
        <div class="top-logo">
             <a href="index.php">
         <img src="assets/logos/roh-icon.png" alt="Realm of Heroes">
+			</a>
         </div>
 
 
@@ -247,51 +281,12 @@ require 'db.php';
 </div>
 
 
-<!-- TEMPORARY CHARACTER DATA AND COMPARISON FUNCTIONALITY -->
+<!-- CHARACTER DATA (FROM THE DATABASE) AND COMPARISON FUNCTIONALITY -->
 <script>
 
-// TEMPORARY SAMPLE CHARACTER DATA
-// These values will eventually come from the database.
-
-const characters = [
-
-    {
-        id: 1,
-        name: "Joe",
-        class: "Mage",
-        hp: 100,
-        mana: 100,
-        strength: 20,
-        defense: 40,
-        attackSpeed: 30,
-        agility: 50
-    },
-
-    {
-        id: 2,
-        name: "Mike",
-        class: "Mage",
-        hp: 120,
-        mana: 80,
-        strength: 30,
-        defense: 20,
-        attackSpeed: 40,
-        agility: 60
-    },
-
-    {
-        id: 3,
-        name: "Alex",
-        class: "Warrior",
-        hp: 150,
-        mana: 40,
-        strength: 80,
-        defense: 80,
-        attackSpeed: 40,
-        agility: 30
-    }
-
-];
+// CHARACTER DATA
+// Loaded from the database by the PHP at the top of this page.
+const characters = <?= json_encode($characters, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
 
 // GET PAGE ELEMENTS
@@ -390,10 +385,10 @@ function updateComparison() {
     stats.forEach(stat => {
 
         document.getElementById(`one-${stat.label}`).textContent =
-            characterOne ? characterOne[stat.key] : "—";
+            characterOne ? (characterOne[stat.key] ?? "—") : "—";
 
         document.getElementById(`two-${stat.label}`).textContent =
-            characterTwo ? characterTwo[stat.key] : "—";
+            characterTwo ? (characterTwo[stat.key] ?? "—") : "—";
 
     });
 

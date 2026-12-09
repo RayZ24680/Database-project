@@ -1,5 +1,66 @@
 <?php
 require 'db.php';
+
+// Pull every weapon, armor, and item with its stats in one query.
+// The columns are renamed to match what the comparison script below expects.
+$result = $conn->query("
+    SELECT
+        weapons.Artifact_ID AS id,
+        weapons.Name AS name,
+        'Weapon' AS category,
+        (SELECT GROUP_CONCAT(DISTINCT usableweapons.CharacterClass
+                             ORDER BY usableweapons.CharacterClass SEPARATOR ', ')
+            FROM usableweapons
+            WHERE usableweapons.WeaponType = weapons.type) AS class,
+        weaponstats.Durability AS durability,
+        weaponstats.Damage AS attackPower,
+        weaponstats.AttackSpeed AS attackSpeed,
+        weaponstats.Parry AS defense
+    FROM weapons JOIN weaponstats ON weapons.Stats = weaponstats.Stat_ID
+
+    UNION ALL
+
+    SELECT
+        armor.Artifact_ID,
+        armor.Name,
+        'Armor',
+        NULL,
+        armorstats.Durability,
+        0,
+        0,
+        armorstats.Defense
+    FROM armor JOIN armorstats ON armor.Stats = armorstats.Stat_ID
+
+    UNION ALL
+
+    SELECT
+        items.Artifact_ID,
+        items.Name,
+        'Item',
+        NULL,
+        itemstats.Durability,
+        itemstats.Damage,
+        itemstats.Speed,
+        0
+    FROM items JOIN itemstats ON items.Stats = itemstats.Stat_ID
+
+    ORDER BY id
+");
+
+$artifacts = [];
+
+while ($row = $result->fetch_assoc()) {
+    $artifacts[] = [
+        "id"          => (int) $row["id"],
+        "name"        => $row["name"],
+        "category"    => $row["category"],
+        "durability"  => (int) $row["durability"],
+        "attackPower" => (int) $row["attackPower"],
+        "attackSpeed" => (int) $row["attackSpeed"],
+        "defense"     => (int) $row["defense"],
+        "class"       => $row["class"] ?? "N/A"   // only weapons have a class
+    ];
+}
 ?>
 
 <!DOCTYPE html>
@@ -282,66 +343,12 @@ require 'db.php';
 
 
 // ========================================
-// TEMPORARY ARTIFACT DATA
-// These examples will eventually come
-// from the database.
+// ARTIFACT DATA
+// Loaded from the database by the PHP
+// at the top of this page.
 // ========================================
 
-const artifacts = [
-
-    {
-        id: 1,
-        name: "Example Staff",
-        category: "Weapon",
-
-        durability: 100,
-        attackPower: 15,
-        attackSpeed: 20,
-        defense: 5,
-
-        class: "Mage"
-    },
-
-    {
-        id: 2,
-        name: "Example Sword",
-        category: "Weapon",
-
-        durability: 80,
-        attackPower: 30,
-        attackSpeed: 10,
-        defense: 40,
-
-        class: "Warrior"
-    },
-
-    {
-        id: 3,
-        name: "Example Robe",
-        category: "Armor",
-
-        durability: 90,
-        attackPower: 0,
-        attackSpeed: 5,
-        defense: 50,
-
-        class: "N/A"
-    },
-
-    {
-        id: 4,
-        name: "Example Ring",
-        category: "Item",
-
-        durability: 60,
-        attackPower: 10,
-        attackSpeed: 15,
-        defense: 10,
-
-        class: "N/A"
-    }
-
-];
+const artifacts = <?= json_encode($artifacts, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
 
 // ========================================

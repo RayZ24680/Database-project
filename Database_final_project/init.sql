@@ -389,7 +389,7 @@ CREATE TABLE `usableweapons` (
 INSERT INTO `usableweapons` (`CharacterClass`, `WeaponType`) VALUES
 ('Archer', 'Bow'),
 ('Assassin', 'Dagger'),
-('Healer', 'Wand'),
+('Healer', 'Staff'),
 ('Mage', 'Staff'),
 ('Spearman', 'Spear'),
 ('Swordsman', 'Sword'),
@@ -582,7 +582,7 @@ ALTER TABLE `usableweapons`
 --
 ALTER TABLE `weapons`
   ADD PRIMARY KEY (`Artifact_ID`),
-  ADD KEY `wepons_ibfk_1` (`Stats`);
+  ADD KEY `weapons_ibfk_1` (`Stats`);
 
 --
 -- Indexes for table `weaponstats`
@@ -604,7 +604,7 @@ ALTER TABLE `armor`
 -- Constraints for table `charactermoves`
 --
 ALTER TABLE `charactermoves`
-  ADD CONSTRAINT `charactermoves_ibfk_1` FOREIGN KEY (`CharcterID`) REFERENCES `characters` (`ID`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `charactermoves_ibfk_1` FOREIGN KEY (`CharacterID`) REFERENCES `characters` (`ID`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `charactermoves_ibfk_2` FOREIGN KEY (`MoveID`) REFERENCES `move` (`Move_ID`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
